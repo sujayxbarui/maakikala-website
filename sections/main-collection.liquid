@@ -1,0 +1,48 @@
+<!-- Main Collection Section -->
+<section class="main-collection-section" style="padding: 3rem 0 5rem;">
+  <div class="container">
+    <!-- Collection Header -->
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <span class="section-tagline">HANDCRAFTED BLOOMS CATALOGUE</span>
+      <h1 class="section-title">{{ collection.title | default: "All Mother's Blooms" }}</h1>
+      <p class="section-desc">
+        {{ collection.description | default: "Explore our complete collection of everlasting crochet flowers, reusable gajras, and curated gift hampers." }}
+      </p>
+    </div>
+
+    <!-- Filter & Sort Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; background: #FFF; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 12px 20px; margin-bottom: 2rem;">
+      <div style="font-size: 0.875rem; color: var(--color-text-muted);">
+        Showing <strong>8 Creations</strong>
+      </div>
+
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <label style="font-size: 0.8125rem; font-weight: 600; color: var(--color-primary);">Sort By:</label>
+        <select style="background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 6px; padding: 6px 12px; font-size: 0.8125rem;">
+          <option>Amazon Best Sellers</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest Creations</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="product-grid">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        <!-- Fallback Demo Catalog Items -->
+        {% render 'product-card', product: null %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": []
+}
+{% endschema %}
+

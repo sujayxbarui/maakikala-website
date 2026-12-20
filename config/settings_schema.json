@@ -1,0 +1,34 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Maa Ki Kala Theme",
+    "theme_version": "1.0.0",
+    "theme_author": "Antigravity",
+    "theme_documentation_url": "https://maakikala.com",
+    "theme_support_url": "https://maakikala.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Color",
+        "default": "#291D17"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Artisan Gold Accent",
+        "default": "#C89B3C"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Background Warm Ivory",
+        "default": "#FAF6F0"
+      }
+    ]
+  }
+]
+

@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {}
+    },
+    "trust_bar": {
+      "type": "amazon-trust-bar",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "trust_bar"
+  ]
+}
+

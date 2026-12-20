@@ -1,0 +1,15 @@
+<!-- Amazon-Style Delivery Pincode Checker Snippet (Emoji-Free) -->
+<div class="pincode-checker-box">
+  <div class="pincode-label">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+      <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+    <span>Check Delivery & Cash on Delivery Availability</span>
+  </div>
+  <div class="pincode-input-row">
+    <input type="text" id="PincodeInput_{{ product.id | default: 'main' }}" class="pincode-input" placeholder="Enter 6-digit PIN code (e.g. 110001)" maxlength="6">
+    <button type="button" class="pincode-btn" onclick="checkPincode('PincodeInput_{{ product.id | default: 'main' }}', 'PincodeResult_{{ product.id | default: 'main' }}')">Check</button>
+  </div>
+  <div id="PincodeResult_{{ product.id | default: 'main' }}" class="pincode-result"></div>
+</div>

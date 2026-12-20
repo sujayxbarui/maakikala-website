@@ -1,0 +1,75 @@
+<!-- Curated Crochet Bundle Section -->
+<section class="bundle-deal-section">
+  <div class="container">
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span class="section-tagline">CURATED HIGH VALUE BUNDLE</span>
+      <h2 class="section-title">Frequently Gifted Together</h2>
+      <p class="section-desc">Patrons who gift our crochet desk pots pair them with these handmade charms.</p>
+    </div>
+
+    <div class="bundle-box">
+      <div class="bundle-grid">
+        <div class="bundle-items-row">
+          <div class="bundle-item-card">
+            <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=300&q=80" alt="Sunflower Pot">
+            <div class="bundle-item-title">Sunflower Pot</div>
+            <div class="bundle-item-price">₹499</div>
+            <label style="font-size:0.75rem; color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; gap:4px; margin-top:4px;">
+              <input type="checkbox" checked class="bundle-checkbox" data-id="mkk-sunflower-pot" data-title="Sunflower Crochet Pot" data-price="499" data-mrp="699" data-img="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=300&q=80" onchange="updateBundleTotal()"> Primary
+            </label>
+          </div>
+
+          <div class="bundle-plus">+</div>
+
+          <div class="bundle-item-card">
+            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=300&q=80" alt="Strawberry Car Charm">
+            <div class="bundle-item-title">Car Charm</div>
+            <div class="bundle-item-price">₹349</div>
+            <label style="font-size:0.75rem; color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; gap:4px; margin-top:4px;">
+              <input type="checkbox" checked class="bundle-checkbox" data-id="mkk-strawberry-charm" data-title="Crochet Strawberry & Daisy Car Charm" data-price="349" data-mrp="499" data-img="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=300&q=80" onchange="updateBundleTotal()"> Add Charm
+            </label>
+          </div>
+
+          <div class="bundle-plus">+</div>
+
+          <div class="bundle-item-card">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80" alt="Daisy Keychain">
+            <div class="bundle-item-title">Daisy Keychain</div>
+            <div class="bundle-item-price">₹149</div>
+            <label style="font-size:0.75rem; color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; gap:4px; margin-top:4px;">
+              <input type="checkbox" checked class="bundle-checkbox" data-id="mkk-daisy-keychain" data-title="Handcrafted Crochet Daisy Keychain" data-price="149" data-mrp="299" data-img="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80" onchange="updateBundleTotal()"> Add Keychain
+            </label>
+          </div>
+        </div>
+
+        <div class="bundle-checkout-card">
+          <div class="bundle-total-row">
+            <span style="font-size:0.875rem; color:var(--color-text-muted); font-weight:600;">Total Trio Price:</span>
+            <span id="BundleTotalPrice" class="bundle-total-price">₹997</span>
+          </div>
+          <div style="font-size:0.8125rem; color:var(--color-text-light); margin-bottom:6px;">
+            Total MRP: <span id="BundleMrpCrossed" class="bundle-mrp-crossed">₹1,447</span>
+          </div>
+          <span class="bundle-savings-badge">
+            You Save ₹<span id="BundleSavingsVal">450</span> (31% OFF)
+          </span>
+
+          <button type="button" class="btn-primary" style="width: 100%; justify-content: center; margin-bottom: 10px;" onclick="addBundleToCart()">
+            Add All 3 to Basket
+          </button>
+          
+          <div style="font-size:0.75rem; color:var(--color-accent-green); font-weight:600; text-align:center;">
+            Eligible for Free Express Delivery PAN India
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bundle Deal",
+  "settings": []
+}
+{% endschema %}

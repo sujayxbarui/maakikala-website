@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "story": {
+      "type": "story-section",
+      "settings": {}
+    },
+    "trust": {
+      "type": "amazon-trust-bar",
+      "settings": {}
+    }
+  },
+  "order": [
+    "story",
+    "trust"
+  ]
+}
+

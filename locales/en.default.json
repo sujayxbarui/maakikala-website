@@ -1,0 +1,22 @@
+{
+  "general": {
+    "cart": {
+      "view": "View Basket",
+      "checkout": "Checkout",
+      "empty": "Your basket is empty",
+      "subtotal": "Subtotal"
+    },
+    "search": {
+      "search": "Search blooms, gajras, pots..."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Gifting Basket",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "in_stock": "In Stock"
+    }
+  }
+}
+

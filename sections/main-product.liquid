@@ -1,0 +1,95 @@
+<!-- Main Product Section (PDP with Amazon-Style Vertical Thumbnail Gallery) -->
+<section class="main-product-section" style="padding: 3rem 0 5rem;">
+  <div class="container">
+    <div class="pdp-modal-grid">
+
+      <!-- Left & Center: Vertical Thumbnail Strip + Large Main Stage -->
+      <div class="pdp-gallery-wrap">
+        <div class="pdp-thumbs-rail">
+          {% for image in product.images %}
+            <button type="button"
+                    class="pdp-thumb-btn {% if forloop.first %}active{% endif %}"
+                    onclick="document.getElementById('MainProductImg').src='{{ image | img_url: '1024x1024' }}'; document.querySelectorAll('.pdp-thumb-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');"
+                    onmouseenter="document.getElementById('MainProductImg').src='{{ image | img_url: '1024x1024' }}'; document.querySelectorAll('.pdp-thumb-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active');">
+              <img src="{{ image | img_url: '200x200' }}" alt="{{ product.title }} view {{ forloop.index }}">
+            </button>
+          {% else %}
+            <button type="button" class="pdp-thumb-btn active">
+              <img src="{{ 'logo_gold.png' | asset_url }}" alt="{{ product.title }}">
+            </button>
+          {% endfor %}
+        </div>
+
+        <div class="pdp-main-stage">
+          <img id="MainProductImg" src="{{ product.featured_image | img_url: '1024x1024' }}" alt="{{ product.title }}">
+
+          <div class="pdp-stage-actions">
+            <button type="button" class="pdp-stage-icon-btn" onclick="if(navigator.share){navigator.share({title:'{{ product.title | escape }}',url:window.location.href});}" title="Share Product" aria-label="Share Product">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <polyline points="16 6 12 2 8 6"></polyline>
+                <line x1="12" y1="2" x2="12" y2="15"></line>
+              </svg>
+            </button>
+            <button type="button" class="pdp-stage-icon-btn" onclick="this.classList.toggle('liked');" title="Save to Wishlist" aria-label="Save to Wishlist">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Product Details & Checkout -->
+      <div class="pdp-info-panel">
+        <span class="pdp-brand-link">MAA KI KALA • {{ product.type | default: 'Handcrafted Crochet' }}</span>
+        <h1 class="pdp-modal-title">{{ product.title }}</h1>
+
+        <div class="product-rating">
+          <span style="font-weight: 700; font-size: 0.875rem; color: var(--color-primary);">4.9</span>
+          <div class="star-rating-svg">★★★★★</div>
+          <span class="review-count">({{ product.metafields.reviews.rating_count | default: 84 }} verified ratings)</span>
+        </div>
+
+        <div class="pdp-price-box">
+          <div class="pdp-price-row">
+            <span class="pdp-price-main">{{ product.price | money }}</span>
+            {% if product.compare_at_price > product.price %}
+              <span class="pdp-price-mrp">M.R.P.: {{ product.compare_at_price | money }}</span>
+              {% assign discount = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+              <span class="pdp-price-badge">{{ discount }}% OFF</span>
+            {% endif %}
+          </div>
+          <div style="font-size: 0.75rem; color: var(--color-text-muted);">
+            Inclusive of all taxes • Handcrafted with love in India
+          </div>
+        </div>
+
+        <div style="font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.65; margin-bottom: 1rem;">
+          {{ product.description }}
+        </div>
+
+        <form method="post" action="/cart/add" class="pdp-buy-actions">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+            Add to Gifting Basket
+          </button>
+          <button type="button" class="btn-fastrr-checkout" onclick="showFastrrCheckoutModal({{ product.price | divided_by: 100 }})">
+            <span>Buy Now with Fastrr 1-Click</span>
+            <span class="fastrr-badge">UPI / COD</span>
+          </button>
+        </form>
+
+        {% render 'pincode-checker' %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": []
+}
+{% endschema %}

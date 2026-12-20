@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement-bar",
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "hero_banner": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "trust_bar": {
+      "type": "amazon-trust-bar",
+      "settings": {}
+    },
+    "categories_circles": {
+      "type": "categories-circles",
+      "settings": {}
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "settings": {}
+    },
+    "bundle_deal": {
+      "type": "bundle-deal",
+      "settings": {}
+    },
+    "story_section": {
+      "type": "story-section",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement_bar",
+    "header",
+    "hero_banner",
+    "trust_bar",
+    "categories_circles",
+    "featured_products",
+    "bundle_deal",
+    "story_section",
+    "testimonials",
+    "footer"
+  ]
+}
+

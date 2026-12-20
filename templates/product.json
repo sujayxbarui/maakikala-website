@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "bundle_deal": {
+      "type": "bundle-deal",
+      "settings": {}
+    },
+    "trust_bar": {
+      "type": "amazon-trust-bar",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "bundle_deal",
+    "trust_bar",
+    "testimonials"
+  ]
+}
+

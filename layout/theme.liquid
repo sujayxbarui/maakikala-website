@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ page_title | default: "MAA KI KALA | Handcrafted with a Mother's Love" }}</title>
+    <meta name="description" content="{{ page_description | default: "Handcrafted crochet flower bouquets, gajras, and everlasting floral gift hampers by Indian mother artisans." }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <!-- Announcement Bar -->
+    {% section 'announcement-bar' %}
+
+    <!-- Site Header -->
+    {% section 'header' %}
+
+    <!-- Page Content Injection -->
+    <main role="main">
+      {{ content_for_layout }}
+    </main>
+
+    <!-- Slide Cart Drawer (Floreal Gamified Style) -->
+    {% render 'cart-drawer' %}
+
+    <!-- Site Footer -->
+    {% section 'footer' %}
+
+    <!-- Theme Logic Scripts -->
+    {{ 'theme.js' | asset_url | script_tag }}
+  </body>
+</html>
+
