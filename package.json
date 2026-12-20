@@ -1,0 +1,21 @@
+{
+  "name": "maakikala-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MAA KI KALA (Mother's Art) - Handcrafted Crochet Storefront & Shopify Theme",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo \"Maa Ki Kala static build ready\"",
+    "start": "node server.js",
+    "preview": "node server.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "shopify-theme",
+    "crochet",
+    "maakikala"
+  ],
+  "author": "Sujay Barui",
+  "license": "MIT"
+}
