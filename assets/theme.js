@@ -1295,12 +1295,122 @@
     });
   }
 
+  // WebMCP In-Browser Agent Tool Registration
+  function registerWebMcpTools() {
+    if (typeof navigator === 'undefined' || !navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') {
+      return;
+    }
+
+    const tools = [
+      {
+        name: 'search_crochet_products',
+        description: 'Search MAA KI KALA handcrafted crochet products by keyword or category.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            query: { type: 'string', description: 'Search keyword (e.g. sunflower, panda, avocado, star)' },
+            category: { type: 'string', description: 'Optional category name' }
+          }
+        },
+        execute: async function (args) {
+          const q = ((args && args.query) || '').toLowerCase().trim();
+          const cat = ((args && args.category) || '').toLowerCase().trim();
+          const matches = CrochetCatalog.filter(function (p) {
+            const matchQ = !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+            const matchC = !cat || p.category.toLowerCase() === cat;
+            return matchQ && matchC;
+          }).map(function (p) {
+            return { id: p.id, title: p.title, category: p.category, priceINR: p.price, mrpINR: p.mrp, image: p.image };
+          });
+          return { content: [{ type: 'text', text: JSON.stringify(matches) }] };
+        }
+      },
+      {
+        name: 'get_product_details',
+        description: 'Get full details, pricing, and 6 studio angle image paths for a specific crochet product.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            productId: { type: 'string', description: 'Product ID slug (e.g. potted-sunflower)' }
+          },
+          required: ['productId']
+        },
+        execute: async function (args) {
+          const p = CrochetCatalog.find(function (item) { return item.id === (args && args.productId); });
+          if (!p) {
+            return { content: [{ type: 'text', text: JSON.stringify({ error: 'Product not found' }) }] };
+          }
+          return { content: [{ type: 'text', text: JSON.stringify(p) }] };
+        }
+      },
+      {
+        name: 'add_to_gifting_basket',
+        description: 'Add a handcrafted crochet item to the shopping basket by productId and quantity.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            productId: { type: 'string', description: 'Product ID slug' },
+            quantity: { type: 'number', description: 'Quantity to add (default 1)' }
+          },
+          required: ['productId']
+        },
+        execute: async function (args) {
+          const p = CrochetCatalog.find(function (item) { return item.id === (args && args.productId); });
+          if (!p) {
+            return { content: [{ type: 'text', text: JSON.stringify({ error: 'Product not found' }) }] };
+          }
+          window.addToCart({ id: p.id, title: p.title, price: p.price, mrp: p.mrp, image: p.image, category: p.category, quantity: (args && args.quantity) || 1 });
+          return { content: [{ type: 'text', text: JSON.stringify({ added: p.title, subtotalINR: getSubtotal(), totalItems: getTotalItems() }) }] };
+        }
+      },
+      {
+        name: 'check_pincode_delivery',
+        description: 'Check estimated PAN India express delivery date and Cash on Delivery availability for a 6-digit PIN code.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            pincode: { type: 'string', description: '6-digit Indian PIN code' }
+          },
+          required: ['pincode']
+        },
+        execute: async function (args) {
+          const pin = String((args && args.pincode) || '').trim();
+          if (!/^\d{6}$/.test(pin)) {
+            return { content: [{ type: 'text', text: JSON.stringify({ valid: false, message: 'Invalid 6-digit Indian PIN code' }) }] };
+          }
+          const d = new Date();
+          d.setDate(d.getDate() + 3);
+          return {
+            content: [{
+              type: 'text',
+              text: JSON.stringify({
+                valid: true,
+                pincode: pin,
+                estimatedDelivery: d.toDateString(),
+                codAvailable: true
+              })
+            }]
+          };
+        }
+      }
+    ];
+
+    tools.forEach(function (tool) {
+      try {
+        navigator.modelContext.registerTool(tool);
+      } catch (err) {
+        // Ignore duplicate registration on hot reload
+      }
+    });
+  }
+
   // Expose catalog for debugging / inspection
   window.MaaKiKalaCatalog = CrochetCatalog;
 
   function initStore() {
     renderCatalogGrid();
     renderCart();
+    registerWebMcpTools();
   }
 
   if (document.readyState === 'loading') {

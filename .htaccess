@@ -1,0 +1,30 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serve Markdown representation when an AI agent requests text/markdown on the homepage
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ /index.md [L,T=text/markdown;charset=utf-8]
+
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^index\.html$ /index.md [L,T=text/markdown;charset=utf-8]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Advertise llms.txt, Markdown alternate, and MCP Server Card via RFC 8288 Link headers
+  <FilesMatch "^(index\.html)?$">
+    Header set Vary "Accept"
+    Header add Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"llms.txt\""
+    Header add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown\""
+    Header add Link "</.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\"; title=\"MCP Server Card\""
+  </FilesMatch>
+
+  <Files "llms.txt">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </Files>
+
+  <Files "index.md">
+    Header set Content-Type "text/markdown; charset=utf-8"
+  </Files>
+</IfModule>
