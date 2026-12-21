@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/theme.css?v=20261205v2">
+    <link rel="stylesheet" href="assets/theme.css?v=20261221v3">
   </head>
   <body>
 
@@ -85,14 +85,14 @@
 
             <div class="hero-cta-group">
               <a href="#featured-products" class="btn-primary">
-                <span>Browse All 33 Creations</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <span>Browse All 33</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
               <a href="#bundle-deal" class="btn-secondary">
-                <span>Curated Gift Sets</span>
+                <span>Gift Sets</span>
               </a>
             </div>
 
@@ -268,30 +268,40 @@
           <p class="section-desc">Click any item to inspect all 6 studio angles, stitch details, and lifestyle views.</p>
         </div>
 
-        <!-- Category Filter Pills & Sort Toolbar -->
+        <!-- Category Filter Pills, Inline Search & Sort Toolbar -->
         <div class="catalog-toolbar">
           <div class="filter-pills">
             <button type="button" class="filter-pill-btn js-category-filter active" data-category="All">All (33)</button>
+            <button type="button" class="filter-pill-btn js-category-filter" data-category="Florals & Desk">Florals & Desk (2)</button>
             <button type="button" class="filter-pill-btn js-category-filter" data-category="Characters & Animals">Characters & Animals (11)</button>
             <button type="button" class="filter-pill-btn js-category-filter" data-category="Fruits & Desserts">Fruits & Desserts (10)</button>
             <button type="button" class="filter-pill-btn js-category-filter" data-category="Celestial & Stars">Celestial & Stars (8)</button>
-            <button type="button" class="filter-pill-btn js-category-filter" data-category="Florals & Desk">Florals & Desk (2)</button>
             <button type="button" class="filter-pill-btn js-category-filter" data-category="Sports & Classic">Sports & Classic (2)</button>
           </div>
 
-          <div class="catalog-sort-wrap">
-            <span id="CatalogCountLabel" style="font-weight: 600;">Showing 33 of 33 handcrafted creations</span>
-            <select id="CatalogSortSelect" class="catalog-sort-select" aria-label="Sort products">
-              <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="name-asc">Name: A to Z</option>
-            </select>
+          <div class="catalog-controls-row">
+            <div class="catalog-inline-search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="CatalogInlineSearch" placeholder="Filter by item name (e.g. Panda, Donut, Star)...">
+            </div>
+
+            <div class="catalog-sort-wrap">
+              <span id="CatalogCountLabel" style="font-weight: 600;">Showing 33 of 33 creations</span>
+              <select id="CatalogSortSelect" class="catalog-sort-select" aria-label="Sort products">
+                <option value="featured">Sort: Category Shelves</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <!-- Dynamic 33-Product Grid (Single Front Image Per Card) -->
-        <div id="CatalogProductGrid" class="product-grid">
+        <!-- Dynamic Organized Category Shelves / Product Grid -->
+        <div id="CatalogProductGrid" class="catalog-shelves-wrap">
           <!-- Populated dynamically via assets/theme.js -->
         </div>
       </div>
@@ -311,33 +321,39 @@
             <div class="bundle-items-row">
               <div class="bundle-item-card">
                 <img src="assets/Potted_Sunflower/01_front.png" alt="Potted Crochet Sunflower">
-                <div class="bundle-item-title">Potted Sunflower</div>
-                <div class="bundle-item-price">₹499</div>
-                <label style="font-size:0.75rem; color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; gap:4px; margin-top:4px;">
-                  <input type="checkbox" checked class="bundle-checkbox" data-id="potted-sunflower" data-title="Maa Ki Dua - Potted Crochet Sunflower" data-price="499" data-mrp="699" data-img="assets/Potted_Sunflower/01_front.png" onchange="updateBundleTotal()"> Primary
-                </label>
+                <div class="bundle-item-info-wrap">
+                  <div class="bundle-item-title">Potted Sunflower</div>
+                  <div class="bundle-item-price">₹499</div>
+                  <label class="bundle-item-check">
+                    <input type="checkbox" checked class="bundle-checkbox" data-id="potted-sunflower" data-title="Maa Ki Dua - Potted Crochet Sunflower" data-price="499" data-mrp="699" data-img="assets/Potted_Sunflower/01_front.png" onchange="updateBundleTotal()"> Primary item
+                  </label>
+                </div>
               </div>
 
               <div class="bundle-plus">+</div>
 
               <div class="bundle-item-card">
                 <img src="assets/Avocado%202/01_front.png" alt="Smiling Avocado Keychain">
-                <div class="bundle-item-title">Avocado Keychain</div>
-                <div class="bundle-item-price">₹299</div>
-                <label style="font-size:0.75rem; color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; gap:4px; margin-top:4px;">
-                  <input type="checkbox" checked class="bundle-checkbox" data-id="avocado-2" data-title="Happy Smiling Avocado Crochet Keychain" data-price="299" data-mrp="449" data-img="assets/Avocado%202/01_front.png" onchange="updateBundleTotal()"> Add Charm
-                </label>
+                <div class="bundle-item-info-wrap">
+                  <div class="bundle-item-title">Avocado Keychain</div>
+                  <div class="bundle-item-price">₹299</div>
+                  <label class="bundle-item-check">
+                    <input type="checkbox" checked class="bundle-checkbox" data-id="avocado-2" data-title="Happy Smiling Avocado Crochet Keychain" data-price="299" data-mrp="449" data-img="assets/Avocado%202/01_front.png" onchange="updateBundleTotal()"> Add Charm
+                  </label>
+                </div>
               </div>
 
               <div class="bundle-plus">+</div>
 
               <div class="bundle-item-card">
                 <img src="assets/Yellow_Smiley_Flower/01_front.png" alt="Smiley Flower Keychain">
-                <div class="bundle-item-title">Smiley Flower</div>
-                <div class="bundle-item-price">₹249</div>
-                <label style="font-size:0.75rem; color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; gap:4px; margin-top:4px;">
-                  <input type="checkbox" checked class="bundle-checkbox" data-id="yellow-smiley-flower" data-title="Sunshine Smiley Flower Keychain" data-price="249" data-mrp="349" data-img="assets/Yellow_Smiley_Flower/01_front.png" onchange="updateBundleTotal()"> Add Flower
-                </label>
+                <div class="bundle-item-info-wrap">
+                  <div class="bundle-item-title">Smiley Flower</div>
+                  <div class="bundle-item-price">₹249</div>
+                  <label class="bundle-item-check">
+                    <input type="checkbox" checked class="bundle-checkbox" data-id="yellow-smiley-flower" data-title="Sunshine Smiley Flower Keychain" data-price="249" data-mrp="349" data-img="assets/Yellow_Smiley_Flower/01_front.png" onchange="updateBundleTotal()"> Add Flower
+                  </label>
+                </div>
               </div>
             </div>
 
@@ -626,6 +642,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="assets/theme.js?v=20261205v2"></script>
+    <script src="assets/theme.js?v=20261221v3"></script>
   </body>
 </html>

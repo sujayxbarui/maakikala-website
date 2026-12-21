@@ -442,6 +442,7 @@
     ],
     activeCategory: 'All',
     activeSort: 'featured',
+    activeQuery: '',
     wishlist: new Set(),
     activePdpProduct: null,
     pdpQty: 1,
@@ -452,11 +453,20 @@
     }
   };
 
+  const CATEGORY_ORDER = [
+    'Florals & Desk',
+    'Characters & Animals',
+    'Fruits & Desserts',
+    'Celestial & Stars',
+    'Sports & Classic'
+  ];
+
   // DOM References
   const productGridEl = document.getElementById('CatalogProductGrid');
   const catalogCountEl = document.getElementById('CatalogCountLabel');
   const filterBtns = document.querySelectorAll('.js-category-filter');
   const sortSelect = document.getElementById('CatalogSortSelect');
+  const inlineSearchInput = document.getElementById('CatalogInlineSearch');
 
   const cartDrawer = document.getElementById('CartDrawer');
   const cartOverlay = document.getElementById('CartDrawerOverlay');
@@ -478,13 +488,64 @@
   const pdpModal = document.getElementById('PdpModalOverlay');
   const pdpCloseBtn = document.getElementById('PdpModalClose');
 
-  // Render All 33 Products Grid (Single Main Image Per Card)
+  // Build Single Clean Product Card
+  function buildProductCardHtml(p) {
+    const discountPct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+    const saveAmount = p.mrp - p.price;
+    return `
+      <div class="product-card" data-product-id="${p.id}">
+        <div class="product-media-wrap" onclick="window.openProductModal('${p.id}')">
+          <div class="product-badges">
+            <span class="badge-discount">-${discountPct}%</span>
+          </div>
+          <img src="${p.image}" alt="${p.title}" class="product-img" loading="lazy">
+          <span class="product-quick-view-pill">View 6 Angles</span>
+        </div>
+        <div class="product-info">
+          <div class="product-meta-row">
+            <span class="product-category-tag">${p.category}</span>
+            <span class="product-tag-pill">${p.badge}</span>
+          </div>
+          <h3 class="product-title" onclick="window.openProductModal('${p.id}')">${p.title}</h3>
+          <div class="product-rating">
+            <div class="star-rating-svg">★★★★★</div>
+            <span class="review-count">(${p.reviews})</span>
+          </div>
+          <div class="product-price-row">
+            <span class="price-current">₹${p.price}</span>
+            <span class="price-mrp">₹${p.mrp}</span>
+            <span class="price-save">Save ₹${saveAmount}</span>
+          </div>
+          <div class="delivery-snippet">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <span>3–4 Days • COD</span>
+          </div>
+          <button type="button" class="product-action-btn" onclick="window.addToCartById('${p.id}')">
+            + Add to Basket
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Render Organized Category Shelves or Filtered Grid
   function renderCatalogGrid() {
     if (!productGridEl) return;
 
-    let items = CrochetCatalog.filter(p =>
-      StoreState.activeCategory === 'All' || p.category === StoreState.activeCategory
-    );
+    const cleanQuery = (StoreState.activeQuery || '').toLowerCase().trim();
+    let items = CrochetCatalog.filter(p => {
+      const matchesCat = StoreState.activeCategory === 'All' || p.category === StoreState.activeCategory;
+      const matchesQuery = !cleanQuery ||
+        p.title.toLowerCase().includes(cleanQuery) ||
+        p.category.toLowerCase().includes(cleanQuery) ||
+        p.description.toLowerCase().includes(cleanQuery);
+      return matchesCat && matchesQuery;
+    });
 
     if (StoreState.activeSort === 'price-asc') {
       items = [...items].sort((a, b) => a.price - b.price);
@@ -495,51 +556,58 @@
     }
 
     if (catalogCountEl) {
-      catalogCountEl.textContent = `Showing ${items.length} of ${CrochetCatalog.length} handcrafted creations`;
+      catalogCountEl.textContent = `Showing ${items.length} of ${CrochetCatalog.length} creations`;
     }
 
-    productGridEl.innerHTML = items.map(p => {
-      const discountPct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
-      const saveAmount = p.mrp - p.price;
-      return `
-        <div class="product-card" data-product-id="${p.id}">
-          <div class="product-media-wrap" onclick="window.openProductModal('${p.id}')">
-            <div class="product-badges">
-              <span class="badge-discount">${discountPct}% OFF</span>
-              <span class="badge-artisan">${p.badge}</span>
-            </div>
-            <img src="${p.image}" alt="${p.title}" class="product-img" loading="lazy">
-            <span class="product-quick-view-pill">View 6 Angles</span>
-          </div>
-          <div class="product-info">
-            <span class="product-category-tag">${p.category}</span>
-            <h3 class="product-title" onclick="window.openProductModal('${p.id}')">${p.title}</h3>
-            <div class="product-rating">
-              <div class="star-rating-svg">★★★★★</div>
-              <span class="review-count">(${p.reviews} reviews)</span>
-            </div>
-            <div class="product-price-row">
-              <span class="price-current">₹${p.price}</span>
-              <span class="price-mrp">₹${p.mrp}</span>
-              <span class="price-save">Save ₹${saveAmount}</span>
-            </div>
-            <div class="delivery-snippet">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="1" y="3" width="15" height="13"></rect>
-                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                <circle cx="18.5" cy="18.5" r="2.5"></circle>
-              </svg>
-              <span>Delivery in 3–4 Days • COD Available</span>
-            </div>
-            <button type="button" class="product-action-btn" onclick="window.addToCartById('${p.id}')">
-              + Add to Basket
-            </button>
-          </div>
+    if (items.length === 0) {
+      productGridEl.innerHTML = `
+        <div style="text-align:center; padding: 3rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #FAFAFA;">
+          <p style="font-weight: 700; color: var(--color-primary); margin-bottom: 6px;">No matching crochet items found</p>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 16px;">Try clearing your search or selecting All categories.</p>
+          <button type="button" class="btn-primary" onclick="window.resetCatalogFilters()">Reset Filters</button>
         </div>
       `;
-    }).join('');
+      return;
+    }
+
+    // Group neatly by category shelves when showing All + Featured without search query
+    const useShelves = StoreState.activeCategory === 'All' && StoreState.activeSort === 'featured' && !cleanQuery;
+    if (useShelves) {
+      productGridEl.innerHTML = CATEGORY_ORDER.map(catName => {
+        const shelfItems = items.filter(p => p.category === catName);
+        if (!shelfItems.length) return '';
+        return `
+          <div class="catalog-shelf">
+            <div class="catalog-shelf-header">
+              <h3 class="catalog-shelf-title">${catName}</h3>
+              <span class="catalog-shelf-count">${shelfItems.length} ${shelfItems.length === 1 ? 'item' : 'items'}</span>
+            </div>
+            <div class="product-grid">
+              ${shelfItems.map(buildProductCardHtml).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    } else {
+      productGridEl.innerHTML = `
+        <div class="product-grid">
+          ${items.map(buildProductCardHtml).join('')}
+        </div>
+      `;
+    }
   }
+
+  window.resetCatalogFilters = function () {
+    StoreState.activeCategory = 'All';
+    StoreState.activeSort = 'featured';
+    StoreState.activeQuery = '';
+    if (inlineSearchInput) inlineSearchInput.value = '';
+    if (sortSelect) sortSelect.value = 'featured';
+    filterBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-category') === 'All');
+    });
+    renderCatalogGrid();
+  };
 
   // Amazon-Style Product Detail Gallery Modal
   window.openProductModal = function (productId) {
@@ -1143,6 +1211,13 @@
   if (sortSelect) {
     sortSelect.addEventListener('change', function () {
       StoreState.activeSort = this.value;
+      renderCatalogGrid();
+    });
+  }
+
+  if (inlineSearchInput) {
+    inlineSearchInput.addEventListener('input', function () {
+      StoreState.activeQuery = this.value;
       renderCatalogGrid();
     });
   }
