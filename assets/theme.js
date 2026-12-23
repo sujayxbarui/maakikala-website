@@ -1,6 +1,7 @@
 /**
- * MAA KI KALA - Full 33-SKU Crochet Catalog, Amazon-Style Gallery Modal, Search & Cart Engine
- * 100% Emoji-Free • Real Local Assets • Minimal Plus Jakarta Sans
+ * MAA KI KALA - Organized 3-Category Catalog (Flower Pots, Bouquets, Keychains)
+ * Features: Color Swatch Variant Pickers, Single-Line Horizontal Carousels,
+ * Direct Buy Now & Add to Cart, Standard Checkout, Wishlist & WebMCP
  */
 
 (function () {
@@ -15,7 +16,7 @@
     { file: '06_lifestyle.png', label: 'Lifestyle View' }
   ];
 
-  function buildProductImages(folder) {
+  function buildFolderImages(folder) {
     const encodedFolder = encodeURIComponent(folder);
     return VIEW_FILES.map(v => ({
       src: `assets/${encodedFolder}/${v.file}`,
@@ -23,19 +24,174 @@
     }));
   }
 
-  // All 33 Real Products Mapped to Assets Folders (Demo Prices Ready for Custom Pricing)
-  const CrochetCatalog = [
+  function buildDemoImages(urls) {
+    const labels = ['Front View', 'Bouquet Arrangement', 'Gift Wrap View', 'Close-up Detail'];
+    return urls.map((u, idx) => ({
+      src: u,
+      label: labels[idx] || 'Product View'
+    }));
+  }
+
+  const RawCatalog = [
+    // ==================== 1. FLOWER POTS (Only Sunflower Crochet Pot) ====================
     {
       id: 'potted-sunflower',
       folder: 'Potted_Sunflower',
       title: 'Maa Ki Dua - Potted Crochet Sunflower',
       price: 499,
       mrp: 699,
-      category: 'Florals & Desk',
+      category: 'Flower Pots',
       badge: 'Bestseller',
       rating: '4.9',
       reviews: 142,
-      description: 'Hand-crocheted sunflower in a woven ruffled yarn pot. Designed for study desks, bedside tables, and car dashboards — stays vibrant forever without watering.'
+      description: 'Hand-crocheted sunflower in a woven ruffled yarn pot. Ideal for study desks, bedside tables, and car dashboards — stays vibrant forever without watering.'
+    },
+
+    // ==================== 2. BOUQUETS (Demo Curated Items) ====================
+    {
+      id: 'demo-single-rose-bouquet',
+      title: 'Single Crimson Rose Crochet Bouquet (Demo)',
+      price: 299,
+      mrp: 399,
+      category: 'Bouquets',
+      badge: 'Demo Item',
+      rating: '4.9',
+      reviews: 64,
+      demoImages: [
+        'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80'
+      ],
+      description: 'Demo item: Handcrafted single red crochet rose wrapped in kraft parchment with satin ribbon.'
+    },
+    {
+      id: 'demo-double-sunflower-bouquet',
+      title: 'Double Sunflower & Forget-Me-Not Bouquet (Demo)',
+      price: 699,
+      mrp: 899,
+      category: 'Bouquets',
+      badge: 'Demo Item',
+      rating: '4.9',
+      reviews: 52,
+      demoImages: [
+        'assets/Potted_Sunflower/06_lifestyle.png',
+        'assets/Potted_Sunflower/01_front.png'
+      ],
+      description: 'Demo item: Twin radiant crochet sunflowers paired with dainty white accent buds and ribbon wrap.'
+    },
+    {
+      id: 'demo-pastel-tulip-bouquet',
+      title: 'Pastel Tulip Crochet Bouquet - Set of 3 (Demo)',
+      price: 599,
+      mrp: 799,
+      category: 'Bouquets',
+      badge: 'Demo Item',
+      rating: '4.8',
+      reviews: 41,
+      demoImages: [
+        'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80'
+      ],
+      description: 'Demo item: Trio of blush pink, lavender, and cream Dutch-style crochet tulips.'
+    },
+    {
+      id: 'demo-jumbo-luxe-bouquet',
+      title: 'Jumbo Sunshine & Rose Luxe Bouquet (Demo)',
+      price: 1299,
+      mrp: 1799,
+      category: 'Bouquets',
+      badge: 'Demo Item',
+      rating: '5.0',
+      reviews: 38,
+      demoImages: [
+        'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80'
+      ],
+      description: 'Demo item: Grand anniversary gift bouquet featuring multi-stem everlasting crochet blooms.'
+    },
+    {
+      id: 'demo-lavender-daisy-bouquet',
+      title: 'Lavender & Daisy Keepsake Bouquet (Demo)',
+      price: 449,
+      mrp: 599,
+      category: 'Bouquets',
+      badge: 'Demo Item',
+      rating: '4.8',
+      reviews: 29,
+      demoImages: [
+        'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
+        'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80'
+      ],
+      description: 'Demo item: Soft lavender stalks paired with smiling crochet daisies for birthdays and farewells.'
+    },
+
+    // ==================== 3. KEYCHAINS (Deduplicated with Color Pickers!) ====================
+    {
+      id: 'smiley-star-keychain',
+      folder: 'Pink_Smiley_Star',
+      title: 'Smiley Star Crochet Keychain',
+      price: 219,
+      mrp: 319,
+      category: 'Keychains',
+      badge: '5 Colors',
+      rating: '4.9',
+      reviews: 214,
+      description: 'Soft five-pointed plush crochet star keychain available in five pastel shades, handcrafted with soft milk cotton yarn.',
+      variants: [
+        { name: 'Blush Pink', hex: '#F4A6B8', folder: 'Pink_Smiley_Star' },
+        { name: 'Sky Blue', hex: '#9EC5DB', folder: 'Blue_Smiley_Star' },
+        { name: 'Ivory Cream', hex: '#F5EBD6', folder: 'Cream_Smiley_Star' },
+        { name: 'Butter Cream', hex: '#F3DDA5', folder: 'Cream_Star' },
+        { name: 'Soft Lavender', hex: '#B99FBC', folder: 'Lavender_Star' }
+      ]
+    },
+    {
+      id: 'frosted-donut-keychain',
+      folder: 'Pink_Donut',
+      title: 'Frosted Donut Crochet Keychain',
+      price: 249,
+      mrp: 349,
+      category: 'Keychains',
+      badge: '3 Flavors',
+      rating: '4.8',
+      reviews: 185,
+      description: 'Softly stuffed ring donut crochet keychain with hand-stitched icing drizzle and sprinkles.',
+      variants: [
+        { name: 'Strawberry Pink', hex: '#E87390', folder: 'Pink_Donut' },
+        { name: 'Choco Cream', hex: '#F3EAD3', folder: 'Cream_Pastry' },
+        { name: 'Golden Glaze', hex: '#F6DC78', folder: 'Yellow_Drizzle_Pastry' }
+      ]
+    },
+    {
+      id: 'smiling-corn-keychain',
+      folder: 'Orange_Corn',
+      title: 'Smiling Corn Crochet Keychain',
+      price: 269,
+      mrp: 379,
+      category: 'Keychains',
+      badge: '2 Colors',
+      rating: '4.9',
+      reviews: 101,
+      description: 'Cheerful sweet corn tucked inside leafy green crochet husks with happy embroidered smile.',
+      variants: [
+        { name: 'Golden Orange', hex: '#F59E0B', folder: 'Orange_Corn' },
+        { name: 'Sunny Yellow', hex: '#FACC15', folder: 'Yellow_Corn' }
+      ]
+    },
+    {
+      id: 'soccer-football-keychain',
+      folder: 'Football',
+      title: 'Soccer Football Crochet Keychain',
+      price: 249,
+      mrp: 349,
+      category: 'Keychains',
+      badge: '2 Styles',
+      rating: '4.9',
+      reviews: 133,
+      description: 'Monochrome spherical crochet ball keychain — ideal gift for football fans and athletes.',
+      variants: [
+        { name: 'Classic Hexagon', hex: '#1F2937', folder: 'Football' },
+        { name: 'Geometric Panel', hex: '#E5E7EB', folder: 'Black_White_Ball' }
+      ]
     },
     {
       id: 'yellow-smiley-flower',
@@ -43,31 +199,55 @@
       title: 'Sunshine Smiley Flower Keychain',
       price: 249,
       mrp: 349,
-      category: 'Florals & Desk',
-      badge: 'Customer Favorite',
+      category: 'Keychains',
+      badge: 'Bestseller',
       rating: '4.9',
       reviews: 118,
-      description: 'Cheerful golden-yellow crochet flower charm with an embroidered smile and rust-free steel keyring for bags, keys, and pouches.'
+      description: 'Cheerful golden-yellow crochet flower charm with an embroidered smile and rust-free steel keyring.'
     },
     {
-      id: 'chick-with-flower',
-      folder: 'Chick_With_Flower',
-      title: 'Little Chick Holding Pink Flower Keychain',
-      price: 349,
-      mrp: 499,
-      category: 'Characters & Animals',
-      badge: 'Handcrafted',
+      id: 'avocado-2',
+      folder: 'Avocado 2',
+      title: 'Happy Smiling Avocado Crochet Keychain',
+      price: 299,
+      mrp: 449,
+      category: 'Keychains',
+      badge: 'Bestseller',
+      rating: '4.9',
+      reviews: 148,
+      description: 'Plush olive-green and cream crochet avocado complete with raised brown pit and cheerful smile.'
+    },
+    {
+      id: 'cherries',
+      folder: 'Cherries',
+      title: 'Pearl-Strapped Crimson Cherries Keychain',
+      price: 329,
+      mrp: 479,
+      category: 'Keychains',
+      badge: 'Aesthetic Pick',
       rating: '5.0',
-      reviews: 94,
-      description: 'Adorable plump cream crochet chick cradling a handmade pink bloom with delicate green stem detail.'
+      reviews: 132,
+      description: 'Twin deep-crimson crochet cherries with leafy green stems and an elegant faux-pearl wrist loop.'
+    },
+    {
+      id: 'eyeball',
+      folder: 'Eyeball',
+      title: 'Nazar Battu - Evil Eye Protection Keychain',
+      price: 249,
+      mrp: 349,
+      category: 'Keychains',
+      badge: 'Bestseller',
+      rating: '4.9',
+      reviews: 173,
+      description: 'Traditional concentric navy, ivory, turquoise, and obsidian crochet Evil Eye amulet for cars, homes, and bags.'
     },
     {
       id: 'white-heart-character',
       folder: 'White_Heart_Character',
-      title: 'Floppy-Ear Bunny with Pink Heart Plush Keychain',
+      title: 'Floppy-Ear Bunny with Pink Heart Keychain',
       price: 399,
       mrp: 549,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Gift Choice',
       rating: '4.9',
       reviews: 127,
@@ -79,31 +259,43 @@
       title: 'Full-Body Crochet Panda Keychain',
       price: 349,
       mrp: 499,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Bestseller',
       rating: '4.9',
       reviews: 164,
-      description: 'Hand-knitted black-and-white full-body panda amigurumi charm with secure metal clasp for backpacks and keys.'
+      description: 'Hand-knitted black-and-white full-body panda amigurumi charm with secure metal clasp.'
     },
     {
       id: 'panda-face',
       folder: 'Panda_Face',
-      title: 'Cute Crochet Panda Face Bag Charm',
+      title: 'Cute Crochet Panda Face Keychain',
       price: 249,
       mrp: 349,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.8',
       reviews: 76,
       description: 'Minimalist round panda face crafted in plush milk cotton yarn with embroidered nose and rounded ears.'
     },
     {
+      id: 'chick-with-flower',
+      folder: 'Chick_With_Flower',
+      title: 'Little Chick Holding Pink Flower Keychain',
+      price: 349,
+      mrp: 499,
+      category: 'Keychains',
+      badge: 'Handcrafted',
+      rating: '5.0',
+      reviews: 94,
+      description: 'Adorable plump cream crochet chick cradling a handmade pink bloom with delicate green stem detail.'
+    },
+    {
       id: 'doraemon',
       folder: 'Doraemon',
-      title: 'Blue Robot Cat Inspired Crochet Keychain',
+      title: 'Blue Robot Cat Crochet Keychain',
       price: 299,
       mrp: 449,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Trending',
       rating: '4.9',
       reviews: 185,
@@ -112,10 +304,10 @@
     {
       id: 'red-blue-character',
       folder: 'Red_Blue_Character',
-      title: 'Web-Hero Full Plush Crochet Charm',
+      title: 'Web-Hero Full Plush Crochet Keychain',
       price: 399,
       mrp: 599,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Limited Batch',
       rating: '4.9',
       reviews: 112,
@@ -127,11 +319,11 @@
       title: 'Crimson Web-Mask Crochet Keychain',
       price: 279,
       mrp: 399,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.8',
       reviews: 88,
-      description: 'Vibrant crimson crochet emblem featuring bold web stitching and white felt-cut hero eyes on a steel keyring.'
+      description: 'Vibrant crimson crochet emblem featuring bold web stitching and white felt eyes on a steel keyring.'
     },
     {
       id: 'penguin',
@@ -139,7 +331,7 @@
       title: 'Chubby Crochet Penguin Keychain',
       price: 299,
       mrp: 429,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.9',
       reviews: 69,
@@ -151,7 +343,7 @@
       title: 'Cream Mouse with Blush Ears Keychain',
       price: 269,
       mrp: 379,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.8',
       reviews: 54,
@@ -160,10 +352,10 @@
     {
       id: 'octopus',
       folder: 'Octopus',
-      title: 'Sunshine Yellow Crochet Octopus Charm',
+      title: 'Sunshine Yellow Crochet Octopus Keychain',
       price: 299,
       mrp: 449,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Popular',
       rating: '4.9',
       reviews: 103,
@@ -175,35 +367,11 @@
       title: 'Little Sea Turtle Crochet Keychain',
       price: 299,
       mrp: 429,
-      category: 'Characters & Animals',
+      category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.9',
       reviews: 81,
       description: 'Charming textured-shell crochet turtle designed to clip onto totes, diaries, and car keys.'
-    },
-    {
-      id: 'avocado-2',
-      folder: 'Avocado 2',
-      title: 'Happy Smiling Avocado Crochet Keychain',
-      price: 299,
-      mrp: 449,
-      category: 'Fruits & Desserts',
-      badge: 'Bestseller',
-      rating: '4.9',
-      reviews: 148,
-      description: 'Plush olive-green and cream crochet avocado complete with raised brown pit and cheerful smile.'
-    },
-    {
-      id: 'cherries',
-      folder: 'Cherries',
-      title: 'Pearl-Strapped Crimson Cherries Bag Charm',
-      price: 329,
-      mrp: 479,
-      category: 'Fruits & Desserts',
-      badge: 'Aesthetic Pick',
-      rating: '5.0',
-      reviews: 132,
-      description: 'Twin deep-crimson crochet cherries with leafy green stems and an elegant faux-pearl wrist loop.'
     },
     {
       id: 'strawberry',
@@ -211,7 +379,7 @@
       title: 'Juicy Crochet Strawberry Keychain',
       price: 229,
       mrp: 329,
-      category: 'Fruits & Desserts',
+      category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.8',
       reviews: 91,
@@ -223,7 +391,7 @@
       title: 'Golden Textured Pineapple Keychain',
       price: 279,
       mrp: 399,
-      category: 'Fruits & Desserts',
+      category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.9',
       reviews: 63,
@@ -232,94 +400,22 @@
     {
       id: 'cupcake',
       folder: 'Cupcake',
-      title: 'Berry Frosting Crochet Cupcake Charm',
+      title: 'Berry Frosting Crochet Cupcake Keychain',
       price: 299,
       mrp: 429,
-      category: 'Fruits & Desserts',
+      category: 'Keychains',
       badge: 'Sweet Gift',
       rating: '4.9',
       reviews: 78,
       description: 'Powder-blue crochet cup topped with whipped white ruffle frosting and bright magenta berry rosettes.'
     },
     {
-      id: 'pink-donut',
-      folder: 'Pink_Donut',
-      title: 'Strawberry Frosted Crochet Donut Keychain',
-      price: 249,
-      mrp: 349,
-      category: 'Fruits & Desserts',
-      badge: 'Handcrafted',
-      rating: '4.8',
-      reviews: 84,
-      description: 'Softly stuffed ring donut finished in strawberry pink glaze with playful yarn drizzle details.'
-    },
-    {
-      id: 'cream-pastry',
-      folder: 'Cream_Pastry',
-      title: 'Choco-Swirl Cream Donut Keychain',
-      price: 249,
-      mrp: 349,
-      category: 'Fruits & Desserts',
-      badge: 'Handcrafted',
-      rating: '4.8',
-      reviews: 57,
-      description: 'Vanilla-cream crocheted ring pastry accented with rich cocoa yarn drizzle.'
-    },
-    {
-      id: 'yellow-drizzle-pastry',
-      folder: 'Yellow_Drizzle_Pastry',
-      title: 'Golden Glaze Pastry Crochet Charm',
-      price: 249,
-      mrp: 349,
-      category: 'Fruits & Desserts',
-      badge: 'Handcrafted',
-      rating: '4.7',
-      reviews: 44,
-      description: 'Warm butter-yellow crocheted pastry ring with delicate hand-stitched glaze swirls.'
-    },
-    {
-      id: 'orange-corn',
-      folder: 'Orange_Corn',
-      title: 'Golden-Orange Smiling Corn Keychain',
-      price: 269,
-      mrp: 379,
-      category: 'Fruits & Desserts',
-      badge: 'Novelty',
-      rating: '4.9',
-      reviews: 52,
-      description: 'Playful orange-gold sweet corn tucked inside folded green crochet husk leaves.'
-    },
-    {
-      id: 'yellow-corn',
-      folder: 'Yellow_Corn',
-      title: 'Sunny Yellow Smiling Corn Keychain',
-      price: 269,
-      mrp: 379,
-      category: 'Fruits & Desserts',
-      badge: 'Novelty',
-      rating: '4.8',
-      reviews: 49,
-      description: 'Cheerful bright-yellow corn cob wrapped in leafy green crochet husks with happy stitched expression.'
-    },
-    {
-      id: 'eyeball',
-      folder: 'Eyeball',
-      title: 'Nazar Battu - Evil Eye Protection Keychain',
-      price: 249,
-      mrp: 349,
-      category: 'Celestial & Stars',
-      badge: 'Bestseller',
-      rating: '4.9',
-      reviews: 173,
-      description: 'Traditional concentric navy, ivory, turquoise, and obsidian crochet Evil Eye amulet for cars, homes, and bags.'
-    },
-    {
       id: 'crescent-moon',
       folder: 'Crescent_Moon',
-      title: 'Sleepy Crescent Moon Crochet Charm',
+      title: 'Sleepy Crescent Moon Crochet Keychain',
       price: 249,
       mrp: 349,
-      category: 'Celestial & Stars',
+      category: 'Keychains',
       badge: 'Minimalist',
       rating: '4.9',
       reviews: 95,
@@ -331,101 +427,40 @@
       title: 'Radiant Smiling Sun Crochet Keychain',
       price: 249,
       mrp: 349,
-      category: 'Celestial & Stars',
+      category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.9',
       reviews: 72,
       description: 'Warm saffron-yellow scalloped sun plush charm with joyful embroidered smile.'
-    },
-    {
-      id: 'blue-smiley-star',
-      folder: 'Blue_Smiley_Star',
-      title: 'Sky Blue Smiley Star Keychain',
-      price: 229,
-      mrp: 329,
-      category: 'Celestial & Stars',
-      badge: 'Handcrafted',
-      rating: '4.8',
-      reviews: 61,
-      description: 'Five-pointed sky-blue crochet star cushion charm with sweet smiling expression.'
-    },
-    {
-      id: 'pink-smiley-star',
-      folder: 'Pink_Smiley_Star',
-      title: 'Blush Pink Smiley Star Keychain',
-      price: 229,
-      mrp: 329,
-      category: 'Celestial & Stars',
-      badge: 'Handcrafted',
-      rating: '4.9',
-      reviews: 87,
-      description: 'Pastel rose-pink five-pointed star plush keychain handcrafted from soft cotton yarn.'
-    },
-    {
-      id: 'cream-smiley-star',
-      folder: 'Cream_Smiley_Star',
-      title: 'Ivory Cream Smiley Star Keychain',
-      price: 229,
-      mrp: 329,
-      category: 'Celestial & Stars',
-      badge: 'Handcrafted',
-      rating: '4.8',
-      reviews: 55,
-      description: 'Neutral warm-ivory plush star charm with minimalist stitched smile.'
-    },
-    {
-      id: 'cream-star',
-      folder: 'Cream_Star',
-      title: 'Classic Minimalist Cream Star Keychain',
-      price: 199,
-      mrp: 299,
-      category: 'Celestial & Stars',
-      badge: 'Minimalist',
-      rating: '4.8',
-      reviews: 46,
-      description: 'Clean, unadorned ivory crochet star — understated elegance for keys and linen totes.'
-    },
-    {
-      id: 'lavender-star',
-      folder: 'Lavender_Star',
-      title: 'Soft Lavender Crochet Star Keychain',
-      price: 219,
-      mrp: 319,
-      category: 'Celestial & Stars',
-      badge: 'Aesthetic Pick',
-      rating: '4.9',
-      reviews: 68,
-      description: 'Soothing pastel-lilac handcrafted crochet star puffy charm.'
-    },
-    {
-      id: 'football',
-      folder: 'Football',
-      title: 'Classic Soccer Football Crochet Keychain',
-      price: 249,
-      mrp: 349,
-      category: 'Sports & Classic',
-      badge: 'Sports Pick',
-      rating: '4.9',
-      reviews: 92,
-      description: 'Plump monochrome spherical crochet football charm — an ideal gift for football fans and athletes.'
-    },
-    {
-      id: 'black-white-ball',
-      folder: 'Black_White_Ball',
-      title: 'Monochrome Geometric Ball Keychain',
-      price: 229,
-      mrp: 329,
-      category: 'Sports & Classic',
-      badge: 'Handcrafted',
-      rating: '4.8',
-      reviews: 41,
-      description: 'Crisp black-and-white paneled crochet sphere charm with sturdy metal keyring.'
     }
-  ].map(item => ({
-    ...item,
-    images: buildProductImages(item.folder),
-    image: `assets/${encodeURIComponent(item.folder)}/01_front.png`
-  }));
+  ];
+
+  // Hydrate catalog with variants & image arrays
+  const CrochetCatalog = RawCatalog.map(item => {
+    let variants = null;
+    let images = [];
+    if (item.variants && item.variants.length) {
+      variants = item.variants.map(v => ({
+        ...v,
+        image: `assets/${encodeURIComponent(v.folder)}/01_front.png`,
+        images: buildFolderImages(v.folder)
+      }));
+      images = variants[0].images;
+    } else if (item.folder) {
+      images = buildFolderImages(item.folder);
+    } else if (item.demoImages) {
+      images = buildDemoImages(item.demoImages);
+    }
+
+    return {
+      ...item,
+      variants,
+      images,
+      image: images[0] ? images[0].src : 'assets/logo_gold.png'
+    };
+  });
+
+  const CATEGORY_ORDER = ['Flower Pots', 'Bouquets', 'Keychains'];
 
   // Store State
   const StoreState = {
@@ -437,29 +472,20 @@
         mrp: 699,
         quantity: 1,
         image: 'assets/Potted_Sunflower/01_front.png',
-        category: 'Florals & Desk'
+        category: 'Flower Pots',
+        variantName: null
       }
     ],
+    selectedVariantByProduct: {},
+    expandedShelves: {},
     activeCategory: 'All',
     activeSort: 'featured',
     activeQuery: '',
     wishlist: new Set(),
     activePdpProduct: null,
     pdpQty: 1,
-    tiers: {
-      tier1: 499,
-      tier2: 999,
-      tier3: 1499
-    }
+    tiers: { tier1: 499, tier2: 999, tier3: 1499 }
   };
-
-  const CATEGORY_ORDER = [
-    'Florals & Desk',
-    'Characters & Animals',
-    'Fruits & Desserts',
-    'Celestial & Stars',
-    'Sports & Classic'
-  ];
 
   // DOM References
   const productGridEl = document.getElementById('CatalogProductGrid');
@@ -467,6 +493,8 @@
   const filterBtns = document.querySelectorAll('.js-category-filter');
   const sortSelect = document.getElementById('CatalogSortSelect');
   const inlineSearchInput = document.getElementById('CatalogInlineSearch');
+  const headerSearchForm = document.getElementById('HeaderSearchForm');
+  const headerSearchInput = document.getElementById('HeaderSearchInput');
 
   const cartDrawer = document.getElementById('CartDrawer');
   const cartOverlay = document.getElementById('CartDrawerOverlay');
@@ -475,31 +503,71 @@
   const cartItemsContainer = document.getElementById('CartDrawerItems');
   const cartSubtotalEl = document.getElementById('CartSubtotalVal');
   const cartBubbleEls = document.querySelectorAll('.cart-bubble');
+  const wishlistBadgeEls = document.querySelectorAll('.wishlist-bubble');
   const thresholdBarFill = document.getElementById('ThresholdBarFill');
   const thresholdMsg = document.getElementById('ThresholdMsg');
-  const fastrrCheckoutBtn = document.getElementById('FastrrCheckoutBtn');
+  const primaryCheckoutBtn = document.getElementById('PrimaryCheckoutBtn');
 
   const searchModal = document.getElementById('SearchModalOverlay');
   const searchInput = document.getElementById('SearchInputField');
   const searchResultsContainer = document.getElementById('SearchResultsList');
-  const searchTriggerBtns = document.querySelectorAll('.js-search-trigger');
   const searchCloseBtn = document.getElementById('SearchCloseBtn');
-
   const pdpModal = document.getElementById('PdpModalOverlay');
   const pdpCloseBtn = document.getElementById('PdpModalClose');
 
-  // Build Single Clean Product Card
+  function getSelectedVariant(product) {
+    if (!product.variants || !product.variants.length) return null;
+    const idx = StoreState.selectedVariantByProduct[product.id] || 0;
+    return product.variants[idx] || product.variants[0];
+  }
+
+  function getActiveImage(product) {
+    const v = getSelectedVariant(product);
+    return v ? v.image : product.image;
+  }
+
+  function getActiveImages(product) {
+    const v = getSelectedVariant(product);
+    return v ? v.images : product.images;
+  }
+
+  // Build Single Clean Product Card (Color Swatches + Direct Add to Cart & Buy Now)
   function buildProductCardHtml(p) {
     const discountPct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
     const saveAmount = p.mrp - p.price;
+    const selectedIdx = StoreState.selectedVariantByProduct[p.id] || 0;
+    const activeImg = getActiveImage(p);
+    const selectedVar = getSelectedVariant(p);
+
+    let colorPickerHtml = '';
+    if (p.variants && p.variants.length) {
+      const swatches = p.variants.map((v, i) => `
+        <button type="button"
+                class="color-swatch-btn ${i === selectedIdx ? 'active' : ''}"
+                style="background-color: ${v.hex};"
+                title="${v.name}"
+                aria-label="Select color ${v.name}"
+                onclick="event.stopPropagation(); window.selectCardVariant('${p.id}', ${i});"></button>
+      `).join('');
+
+      colorPickerHtml = `
+        <div class="color-picker-wrap">
+          <span class="color-selected-label">Color: <strong id="CardColorName_${p.id}">${selectedVar.name}</strong></span>
+          <div class="color-swatches-row" id="CardSwatches_${p.id}">
+            ${swatches}
+          </div>
+        </div>
+      `;
+    }
+
     return `
       <div class="product-card" data-product-id="${p.id}">
         <div class="product-media-wrap" onclick="window.openProductModal('${p.id}')">
           <div class="product-badges">
             <span class="badge-discount">-${discountPct}%</span>
           </div>
-          <img src="${p.image}" alt="${p.title}" class="product-img" loading="lazy">
-          <span class="product-quick-view-pill">View 6 Angles</span>
+          <img id="CardImg_${p.id}" src="${activeImg}" alt="${p.title}" class="product-img" loading="lazy">
+          <span class="product-quick-view-pill">View Gallery</span>
         </div>
         <div class="product-info">
           <div class="product-meta-row">
@@ -516,6 +584,7 @@
             <span class="price-mrp">₹${p.mrp}</span>
             <span class="price-save">Save ₹${saveAmount}</span>
           </div>
+          ${colorPickerHtml}
           <div class="delivery-snippet">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="1" y="3" width="15" height="13"></rect>
@@ -523,17 +592,63 @@
               <circle cx="5.5" cy="18.5" r="2.5"></circle>
               <circle cx="18.5" cy="18.5" r="2.5"></circle>
             </svg>
-            <span>3–4 Days • COD</span>
+            <span>3–4 Days • COD Available</span>
           </div>
-          <button type="button" class="product-action-btn" onclick="window.addToCartById('${p.id}')">
-            + Add to Basket
-          </button>
+          <div class="card-actions-row">
+            <button type="button" class="btn-card-cart" onclick="window.addToCartById('${p.id}')">Add to Cart</button>
+            <button type="button" class="btn-card-buy" onclick="window.buyNowById('${p.id}')">Buy Now</button>
+          </div>
         </div>
       </div>
     `;
   }
 
-  // Render Organized Category Shelves or Filtered Grid
+  // Select Color Variant on Card
+  window.selectCardVariant = function (productId, variantIdx) {
+    const product = CrochetCatalog.find(p => p.id === productId);
+    if (!product || !product.variants || !product.variants[variantIdx]) return;
+
+    StoreState.selectedVariantByProduct[productId] = variantIdx;
+    const chosen = product.variants[variantIdx];
+
+    const imgEl = document.getElementById(`CardImg_${productId}`);
+    if (imgEl) imgEl.src = chosen.image;
+
+    const labelEl = document.getElementById(`CardColorName_${productId}`);
+    if (labelEl) labelEl.textContent = chosen.name;
+
+    const swatchesWrap = document.getElementById(`CardSwatches_${productId}`);
+    if (swatchesWrap) {
+      swatchesWrap.querySelectorAll('.color-swatch-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === variantIdx);
+      });
+    }
+  };
+
+  // Scroll Shelf Carousel Left / Right
+  window.scrollShelf = function (shelfId, direction) {
+    const el = document.getElementById(shelfId);
+    if (!el) return;
+    const scrollAmount = Math.max(el.clientWidth * 0.8, 280);
+    el.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+  };
+
+  window.scrollCategoryBar = function (direction) {
+    const track = document.getElementById('CategoriesMarqueeTrack');
+    const viewport = document.getElementById('CategoriesViewport');
+    if (!viewport || !track) return;
+    // Pause auto animation temporarily when manually nudging
+    track.style.animation = 'none';
+    viewport.style.overflowX = 'auto';
+    viewport.scrollBy({ left: direction * 260, behavior: 'smooth' });
+  };
+
+  window.toggleShelfExpand = function (catName) {
+    StoreState.expandedShelves[catName] = !StoreState.expandedShelves[catName];
+    renderCatalogGrid();
+  };
+
+  // Render Organized Category Shelves (Single-Line Scrolling Carousel when > 4 items!)
   function renderCatalogGrid() {
     if (!productGridEl) return;
 
@@ -543,7 +658,8 @@
       const matchesQuery = !cleanQuery ||
         p.title.toLowerCase().includes(cleanQuery) ||
         p.category.toLowerCase().includes(cleanQuery) ||
-        p.description.toLowerCase().includes(cleanQuery);
+        p.description.toLowerCase().includes(cleanQuery) ||
+        (p.variants && p.variants.some(v => v.name.toLowerCase().includes(cleanQuery)));
       return matchesCat && matchesQuery;
     });
 
@@ -556,34 +672,59 @@
     }
 
     if (catalogCountEl) {
-      catalogCountEl.textContent = `Showing ${items.length} of ${CrochetCatalog.length} creations`;
+      catalogCountEl.textContent = `Showing ${items.length} of ${CrochetCatalog.length} products`;
     }
 
     if (items.length === 0) {
       productGridEl.innerHTML = `
         <div style="text-align:center; padding: 3rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #FAFAFA;">
           <p style="font-weight: 700; color: var(--color-primary); margin-bottom: 6px;">No matching crochet items found</p>
-          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 16px;">Try clearing your search or selecting All categories.</p>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 16px;">Try clearing your search or selecting All Categories.</p>
           <button type="button" class="btn-primary" onclick="window.resetCatalogFilters()">Reset Filters</button>
         </div>
       `;
       return;
     }
 
-    // Group neatly by category shelves when showing All + Featured without search query
     const useShelves = StoreState.activeCategory === 'All' && StoreState.activeSort === 'featured' && !cleanQuery;
     if (useShelves) {
-      productGridEl.innerHTML = CATEGORY_ORDER.map(catName => {
+      productGridEl.innerHTML = CATEGORY_ORDER.map((catName, idx) => {
         const shelfItems = items.filter(p => p.category === catName);
         if (!shelfItems.length) return '';
+
+        const needsCarousel = shelfItems.length > 4 && !StoreState.expandedShelves[catName];
+        const shelfTrackId = `ShelfTrack_${idx}`;
+        const containerClass = needsCarousel ? 'product-row-scroll' : 'product-grid';
+
+        const arrowsHtml = needsCarousel ? `
+          <button type="button" class="carousel-arrow-btn carousel-arrow-prev" onclick="window.scrollShelf('${shelfTrackId}', -1)" aria-label="Scroll left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="carousel-arrow-btn carousel-arrow-next" onclick="window.scrollShelf('${shelfTrackId}', 1)" aria-label="Scroll right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        ` : '';
+
+        const toggleBtnHtml = shelfItems.length > 4 ? `
+          <button type="button" class="shelf-view-toggle-btn" onclick="window.toggleShelfExpand('${catName}')">
+            ${StoreState.expandedShelves[catName] ? 'Show Carousel' : `View All (${shelfItems.length})`}
+          </button>
+        ` : '';
+
         return `
           <div class="catalog-shelf">
             <div class="catalog-shelf-header">
-              <h3 class="catalog-shelf-title">${catName}</h3>
-              <span class="catalog-shelf-count">${shelfItems.length} ${shelfItems.length === 1 ? 'item' : 'items'}</span>
+              <div class="catalog-shelf-title-wrap">
+                <h3 class="catalog-shelf-title">${catName}</h3>
+                <span class="catalog-shelf-count">${shelfItems.length} ${shelfItems.length === 1 ? 'item' : 'items'}</span>
+              </div>
+              ${toggleBtnHtml}
             </div>
-            <div class="product-grid">
-              ${shelfItems.map(buildProductCardHtml).join('')}
+            <div class="carousel-wrapper">
+              ${arrowsHtml}
+              <div id="${shelfTrackId}" class="${containerClass}" style="width:100%;">
+                ${shelfItems.map(buildProductCardHtml).join('')}
+              </div>
             </div>
           </div>
         `;
@@ -602,6 +743,7 @@
     StoreState.activeSort = 'featured';
     StoreState.activeQuery = '';
     if (inlineSearchInput) inlineSearchInput.value = '';
+    if (headerSearchInput) headerSearchInput.value = '';
     if (sortSelect) sortSelect.value = 'featured';
     filterBtns.forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-category') === 'All');
@@ -609,7 +751,7 @@
     renderCatalogGrid();
   };
 
-  // Amazon-Style Product Detail Gallery Modal
+  // Amazon-Style Product Detail Gallery Modal (With Color Picker & Normal Buy Now)
   window.openProductModal = function (productId) {
     const product = CrochetCatalog.find(p => p.id === productId);
     if (!product || !pdpModal) return;
@@ -620,8 +762,11 @@
     const discountPct = Math.round(((product.mrp - product.price) / product.mrp) * 100);
     const saveAmount = product.mrp - product.price;
     const isLiked = StoreState.wishlist.has(product.id);
+    const activeImages = getActiveImages(product);
+    const selectedIdx = StoreState.selectedVariantByProduct[product.id] || 0;
+    const selectedVar = getSelectedVariant(product);
 
-    const thumbsHtml = product.images.map((imgObj, idx) => `
+    const thumbsHtml = activeImages.map((imgObj, idx) => `
       <button type="button"
               class="pdp-thumb-btn ${idx === 0 ? 'active' : ''}"
               onclick="window.selectPdpImage(${idx})"
@@ -632,19 +777,34 @@
       </button>
     `).join('');
 
+    let pdpColorHtml = '';
+    if (product.variants && product.variants.length) {
+      const swatches = product.variants.map((v, i) => `
+        <button type="button"
+                class="color-swatch-btn ${i === selectedIdx ? 'active' : ''}"
+                style="background-color: ${v.hex}; width: 28px; height: 28px;"
+                title="${v.name}"
+                onclick="window.selectPdpVariant('${product.id}', ${i})"></button>
+      `).join('');
+      pdpColorHtml = `
+        <div class="color-picker-wrap" style="margin: 12px 0;">
+          <span class="color-selected-label" style="font-size:0.82rem;">Select Color: <strong id="PdpColorLabel">${selectedVar.name}</strong></span>
+          <div class="color-swatches-row" id="PdpSwatches">${swatches}</div>
+        </div>
+      `;
+    }
+
     const bodyEl = document.getElementById('PdpModalBody');
     bodyEl.innerHTML = `
       <div class="pdp-modal-grid">
-        <!-- Left & Center: Amazon-Style Vertical Thumbnail Strip + Main Stage -->
         <div class="pdp-gallery-wrap">
-          <div class="pdp-thumbs-rail">
+          <div class="pdp-thumbs-rail" id="PdpThumbsRail">
             ${thumbsHtml}
           </div>
 
           <div class="pdp-main-stage">
-            <img id="PdpMainImage" src="${product.images[0].src}" alt="${product.title}">
-            
-            <!-- Top-Right Share & Wishlist Icons (Matching Amazon Screenshot) -->
+            <img id="PdpMainImage" src="${activeImages[0].src}" alt="${product.title}">
+
             <div class="pdp-stage-actions">
               <button type="button" class="pdp-stage-icon-btn" onclick="window.shareProduct('${product.id}')" title="Share Product" aria-label="Share Product">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -660,17 +820,16 @@
               </button>
             </div>
 
-            <span id="PdpViewCaption" class="pdp-view-caption">${product.images[0].label}</span>
+            <span id="PdpViewCaption" class="pdp-view-caption">${activeImages[0].label}</span>
           </div>
         </div>
 
-        <!-- Right Column: Product Information & Checkout Controls -->
         <div class="pdp-info-panel">
           <span class="pdp-brand-link">MAA KI KALA • ${product.category}</span>
           <h2 class="pdp-modal-title">${product.title}</h2>
 
           <div class="product-rating" style="margin-bottom: 4px;">
-            <span style="font-weight: 700; font-size: 0.875rem; color: var(--color-primary);">${product.rating}</span>
+            <span style="font-weight: 700; font-size: 0.875rem;">${product.rating}</span>
             <div class="star-rating-svg">★★★★★</div>
             <span class="review-count">(${product.reviews} verified ratings)</span>
           </div>
@@ -686,33 +845,25 @@
             </div>
           </div>
 
+          ${pdpColorHtml}
+
           <p style="font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.6;">
             ${product.description}
           </p>
 
           <ul class="pdp-highlights-list">
             <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>100% Handcrafted using soft, colorfast milk cotton yarn</span>
             </li>
             <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               <span>Woven by Indian mother artisans • Dispatched within 48 hours</span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span>Includes 6 verified studio views — inspect stitch detail on left</span>
             </li>
           </ul>
 
           <div class="pdp-qty-row">
-            <span style="font-size: 0.8125rem; font-weight: 700; color: var(--color-primary);">Quantity:</span>
+            <span style="font-size: 0.8125rem; font-weight: 700;">Quantity:</span>
             <div class="cart-qty-control">
               <button type="button" class="qty-btn" onclick="window.updatePdpQty(-1)">−</button>
               <span id="PdpQtyVal" class="qty-val">1</span>
@@ -722,12 +873,11 @@
           </div>
 
           <div class="pdp-buy-actions">
-            <button type="button" class="btn-primary" style="width: 100%; justify-content: center;" onclick="window.addPdpProductToCart()">
-              Add to Gifting Basket
+            <button type="button" class="btn-secondary" style="width: 100%;" onclick="window.addPdpProductToCart()">
+              Add to Cart
             </button>
-            <button type="button" class="btn-fastrr-checkout" style="margin-bottom: 0;" onclick="window.buyPdpNow('${product.id}')">
-              <span>Buy Now with Fastrr 1-Click</span>
-              <span class="fastrr-badge">UPI / COD</span>
+            <button type="button" class="btn-primary" style="width: 100%;" onclick="window.buyPdpNow('${product.id}')">
+              Buy Now
             </button>
           </div>
 
@@ -753,6 +903,38 @@
     document.body.style.overflow = 'hidden';
   };
 
+  window.selectPdpVariant = function (productId, variantIdx) {
+    window.selectCardVariant(productId, variantIdx);
+    const product = CrochetCatalog.find(p => p.id === productId);
+    if (!product || !product.variants || !product.variants[variantIdx]) return;
+    const chosen = product.variants[variantIdx];
+
+    const labelEl = document.getElementById('PdpColorLabel');
+    if (labelEl) labelEl.textContent = chosen.name;
+
+    const swatches = document.getElementById('PdpSwatches');
+    if (swatches) {
+      swatches.querySelectorAll('.color-swatch-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === variantIdx);
+      });
+    }
+
+    const rail = document.getElementById('PdpThumbsRail');
+    if (rail) {
+      rail.innerHTML = chosen.images.map((imgObj, idx) => `
+        <button type="button"
+                class="pdp-thumb-btn ${idx === 0 ? 'active' : ''}"
+                onclick="window.selectPdpImage(${idx})"
+                onmouseenter="window.selectPdpImage(${idx})"
+                title="${imgObj.label}"
+                data-thumb-idx="${idx}">
+          <img src="${imgObj.src}" alt="${product.title} - ${imgObj.label}">
+        </button>
+      `).join('');
+    }
+    window.selectPdpImage(0);
+  };
+
   window.closeProductModal = function () {
     if (pdpModal) {
       pdpModal.classList.remove('active');
@@ -762,12 +944,14 @@
 
   window.selectPdpImage = function (idx) {
     const product = StoreState.activePdpProduct;
-    if (!product || !product.images[idx]) return;
+    if (!product) return;
+    const imgs = getActiveImages(product);
+    if (!imgs[idx]) return;
 
     const mainImg = document.getElementById('PdpMainImage');
     const caption = document.getElementById('PdpViewCaption');
-    if (mainImg) mainImg.src = product.images[idx].src;
-    if (caption) caption.textContent = product.images[idx].label;
+    if (mainImg) mainImg.src = imgs[idx].src;
+    if (caption) caption.textContent = imgs[idx].label;
 
     document.querySelectorAll('.pdp-thumb-btn').forEach(btn => {
       const btnIdx = parseInt(btn.getAttribute('data-thumb-idx'), 10);
@@ -784,12 +968,13 @@
   window.addPdpProductToCart = function () {
     const product = StoreState.activePdpProduct;
     if (!product) return;
+    const v = getSelectedVariant(product);
     window.addToCart({
-      id: product.id,
-      title: product.title,
+      id: v ? `${product.id}--${v.name}` : product.id,
+      title: v ? `${product.title} (${v.name})` : product.title,
       price: product.price,
       mrp: product.mrp,
-      image: product.image,
+      image: getActiveImage(product),
       category: product.category,
       quantity: StoreState.pdpQty
     });
@@ -799,9 +984,20 @@
   window.buyPdpNow = function (productId) {
     const product = CrochetCatalog.find(p => p.id === productId);
     if (!product) return;
-    const total = product.price * (StoreState.pdpQty || 1);
+    const v = getSelectedVariant(product);
+    const qty = StoreState.pdpQty || 1;
+    const total = product.price * qty;
+    const summaryLabel = `${qty}x ${product.title}${v ? ' (' + v.name + ')' : ''}`;
     window.closeProductModal();
-    showFastrrCheckoutModal(total);
+    showCheckoutModal(total, summaryLabel);
+  };
+
+  window.buyNowById = function (productId) {
+    const product = CrochetCatalog.find(p => p.id === productId);
+    if (!product) return;
+    const v = getSelectedVariant(product);
+    const summaryLabel = `1x ${product.title}${v ? ' (' + v.name + ')' : ''}`;
+    showCheckoutModal(product.price, summaryLabel);
   };
 
   window.toggleWishlist = function (productId) {
@@ -810,12 +1006,36 @@
     } else {
       StoreState.wishlist.add(productId);
     }
+    wishlistBadgeEls.forEach(b => { b.textContent = StoreState.wishlist.size; });
     const btn = document.getElementById('PdpWishlistBtn');
     if (btn) {
       const liked = StoreState.wishlist.has(productId);
       btn.classList.toggle('liked', liked);
       const svg = btn.querySelector('svg');
       if (svg) svg.setAttribute('fill', liked ? 'currentColor' : 'none');
+    }
+  };
+
+  window.openWishlistModal = function () {
+    const items = CrochetCatalog.filter(p => StoreState.wishlist.has(p.id));
+    if (items.length === 0) {
+      alert('Your Wish List is currently empty. Click the heart icon on any product to save it!');
+      return;
+    }
+    if (searchModal && searchResultsContainer) {
+      searchModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (searchInput) searchInput.value = 'Wish List (' + items.length + ')';
+      searchResultsContainer.innerHTML = items.map(p => `
+        <div class="search-result-row" onclick="window.closeSearchModal(); window.openProductModal('${p.id}');">
+          <img src="${getActiveImage(p)}" alt="${p.title}" class="search-result-img">
+          <div class="search-result-info">
+            <div class="search-result-title">${p.title}</div>
+            <div style="font-size: 0.75rem; color: var(--color-text-muted);">${p.category}</div>
+          </div>
+          <div class="search-result-price">₹${p.price}</div>
+        </div>
+      `).join('');
     }
   };
 
@@ -835,7 +1055,6 @@
     }
   };
 
-  // Filter by Category
   window.filterCatalogByCategory = function (category) {
     StoreState.activeCategory = category;
     filterBtns.forEach(btn => {
@@ -877,29 +1096,23 @@
     const maxTier = StoreState.tiers.tier3;
     const percentage = Math.min((subtotal / maxTier) * 100, 100);
 
-    if (thresholdBarFill) {
-      thresholdBarFill.style.width = percentage + '%';
-    }
+    if (thresholdBarFill) thresholdBarFill.style.width = percentage + '%';
 
     if (thresholdMsg) {
       if (subtotal === 0) {
         thresholdMsg.innerHTML = 'Add ₹499 more to unlock a <strong>Complimentary Blessing Card</strong>';
       } else if (subtotal < StoreState.tiers.tier1) {
-        const diff = StoreState.tiers.tier1 - subtotal;
-        thresholdMsg.innerHTML = `Add <strong>₹${diff}</strong> more to unlock a <strong>Complimentary Blessing Card</strong>`;
+        thresholdMsg.innerHTML = `Add <strong>₹${StoreState.tiers.tier1 - subtotal}</strong> more to unlock a <strong>Complimentary Blessing Card</strong>`;
       } else if (subtotal < StoreState.tiers.tier2) {
-        const diff = StoreState.tiers.tier2 - subtotal;
-        thresholdMsg.innerHTML = `Add <strong>₹${diff}</strong> more for a <strong>Free Crochet Daisy Keychain & Free Express Shipping</strong>`;
+        thresholdMsg.innerHTML = `Add <strong>₹${StoreState.tiers.tier2 - subtotal}</strong> more for a <strong>Free Crochet Daisy Keychain & Free Express Shipping</strong>`;
       } else if (subtotal < StoreState.tiers.tier3) {
-        const diff = StoreState.tiers.tier3 - subtotal;
-        thresholdMsg.innerHTML = `Add <strong>₹${diff}</strong> more for <strong>Complimentary Luxury Box Packaging</strong>`;
+        thresholdMsg.innerHTML = `Add <strong>₹${StoreState.tiers.tier3 - subtotal}</strong> more for <strong>Complimentary Luxury Box Packaging</strong>`;
       } else {
         thresholdMsg.innerHTML = `<strong>Complimentary Keychain, Packaging & Free Delivery Unlocked</strong>`;
       }
     }
 
-    const tierItems = document.querySelectorAll('.tier-item');
-    tierItems.forEach(el => {
+    document.querySelectorAll('.tier-item').forEach(el => {
       const tierVal = parseInt(el.getAttribute('data-tier-val'), 10);
       el.classList.toggle('unlocked', subtotal >= tierVal);
     });
@@ -914,9 +1127,9 @@
     if (StoreState.cart.length === 0) {
       cartItemsContainer.innerHTML = `
         <div style="text-align:center; padding: 48px 16px; color: var(--color-text-muted);">
-          <div style="font-size: 0.95rem; font-weight: 700; color: var(--color-primary); margin-bottom: 6px;">Your basket is empty</div>
-          <p style="font-size: 0.8125rem; margin-bottom: 24px;">Discover our 33 handmade crochet creations crafted with care.</p>
-          <button class="btn-primary" onclick="window.closeCartDrawer();" style="padding: 10px 24px; font-size: 0.8125rem;">Explore Creations</button>
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--color-primary); margin-bottom: 6px;">Your cart is empty</div>
+          <p style="font-size: 0.8125rem; margin-bottom: 24px;">Explore our flower pots, bouquets, and handcrafted keychains.</p>
+          <button class="btn-primary" onclick="window.closeCartDrawer();" style="padding: 10px 24px; font-size: 0.8125rem;">Continue Shopping</button>
         </div>
       `;
       if (cartSubtotalEl) cartSubtotalEl.textContent = '₹0.00';
@@ -924,30 +1137,23 @@
       return;
     }
 
-    let html = '';
-    StoreState.cart.forEach((item, index) => {
-      html += `
-        <div class="cart-item-row" data-item-id="${item.id}">
-          <img src="${item.image}" alt="${item.title}" class="cart-item-img">
-          <div class="cart-item-details">
-            <div class="cart-item-name">${item.title}</div>
-            <div class="cart-item-price">₹${item.price} <span style="font-size:0.75rem; color:var(--color-text-light); text-decoration:line-through; font-weight:400;">₹${item.mrp}</span></div>
-            <div class="cart-qty-control">
-              <button class="qty-btn js-qty-minus" data-index="${index}">−</button>
-              <span class="qty-val">${item.quantity}</span>
-              <button class="qty-btn js-qty-plus" data-index="${index}">+</button>
-            </div>
+    cartItemsContainer.innerHTML = StoreState.cart.map((item, index) => `
+      <div class="cart-item-row" data-item-id="${item.id}">
+        <img src="${item.image}" alt="${item.title}" class="cart-item-img">
+        <div class="cart-item-details">
+          <div class="cart-item-name">${item.title}</div>
+          <div class="cart-item-price">₹${item.price} <span style="font-size:0.75rem; color:var(--color-text-light); text-decoration:line-through; font-weight:400;">₹${item.mrp}</span></div>
+          <div class="cart-qty-control">
+            <button class="qty-btn js-qty-minus" data-index="${index}">−</button>
+            <span class="qty-val">${item.quantity}</span>
+            <button class="qty-btn js-qty-plus" data-index="${index}">+</button>
           </div>
-          <button class="cart-item-remove js-item-remove" data-index="${index}" title="Remove item">✕</button>
         </div>
-      `;
-    });
+        <button class="cart-item-remove js-item-remove" data-index="${index}" title="Remove item">✕</button>
+      </div>
+    `).join('');
 
-    cartItemsContainer.innerHTML = html;
-    if (cartSubtotalEl) {
-      cartSubtotalEl.textContent = '₹' + getSubtotal().toLocaleString('en-IN');
-    }
-
+    if (cartSubtotalEl) cartSubtotalEl.textContent = '₹' + getSubtotal().toLocaleString('en-IN');
     updateThresholdBar();
   }
 
@@ -973,27 +1179,28 @@
   window.addToCartById = function (productId) {
     const p = CrochetCatalog.find(item => item.id === productId);
     if (!p) return;
+    const v = getSelectedVariant(p);
     window.addToCart({
-      id: p.id,
-      title: p.title,
+      id: v ? `${p.id}--${v.name}` : p.id,
+      title: v ? `${p.title} (${v.name})` : p.title,
       price: p.price,
       mrp: p.mrp,
-      image: p.image,
+      image: getActiveImage(p),
       category: p.category
     });
   };
 
   window.closeCartDrawer = closeCart;
 
-  // Live Search Modal across all 33 real items
-  function openSearch() {
+  // Search Modal
+  function openSearch(initialQuery) {
     if (searchModal) {
       searchModal.classList.add('active');
       document.body.style.overflow = 'hidden';
       if (searchInput) {
-        searchInput.value = '';
+        searchInput.value = initialQuery || '';
         searchInput.focus();
-        renderSearchResults('');
+        renderSearchResults(initialQuery || '');
       }
     }
   }
@@ -1015,14 +1222,14 @@
         p.title.toLowerCase().includes(cleanQuery) ||
         p.category.toLowerCase().includes(cleanQuery) ||
         p.description.toLowerCase().includes(cleanQuery) ||
-        p.folder.toLowerCase().includes(cleanQuery)
+        (p.variants && p.variants.some(v => v.name.toLowerCase().includes(cleanQuery)))
       );
     }
 
     if (matched.length === 0) {
       searchResultsContainer.innerHTML = `
         <div style="text-align: center; padding: 24px; color: var(--color-text-muted); font-size: 0.875rem;">
-          No crochet creations found matching "${query}". Try searching for <strong>Sunflower</strong>, <strong>Panda</strong>, <strong>Avocado</strong>, or <strong>Star</strong>.
+          No crochet creations found matching "${query}". Try searching for <strong>Sunflower</strong>, <strong>Bouquet</strong>, <strong>Star</strong>, or <strong>Panda</strong>.
         </div>
       `;
       return;
@@ -1030,14 +1237,14 @@
 
     searchResultsContainer.innerHTML = matched.map(p => `
       <div class="search-result-row" onclick="window.closeSearchModal(); window.openProductModal('${p.id}');">
-        <img src="${p.image}" alt="${p.title}" class="search-result-img">
+        <img src="${getActiveImage(p)}" alt="${p.title}" class="search-result-img">
         <div class="search-result-info">
           <div class="search-result-title">${p.title}</div>
-          <div style="font-size: 0.75rem; color: var(--color-text-muted);">${p.category} • 6 studio views</div>
+          <div style="font-size: 0.75rem; color: var(--color-text-muted);">${p.category}${p.variants ? ` • ${p.variants.length} colors` : ''}</div>
         </div>
-        <div style="text-align: right; display: flex; align-items: center; gap: 10px;">
+        <div style="text-align: right; display: flex; align-items: center; gap: 8px;">
           <div class="search-result-price">₹${p.price}</div>
-          <button type="button" onclick="event.stopPropagation(); window.addToCartById('${p.id}'); window.closeSearchModal();" style="font-size: 0.6875rem; font-weight: 700; color: var(--color-primary); background: #F0F0F0; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">+ Add</button>
+          <button type="button" onclick="event.stopPropagation(); window.addToCartById('${p.id}'); window.closeSearchModal();" style="font-size: 0.6875rem; font-weight: 700; color: var(--color-primary); background: #F0F0F0; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">+ Cart</button>
         </div>
       </div>
     `).join('');
@@ -1045,43 +1252,39 @@
 
   window.closeSearchModal = closeSearch;
   window.triggerSearchTag = function (tag) {
-    if (searchModal && !searchModal.classList.contains('active')) {
-      openSearch();
-    }
-    if (searchInput) {
-      searchInput.value = tag;
-      renderSearchResults(tag);
-    }
+    openSearch(tag);
   };
 
-  // Fastrr 1-Click Checkout Modal
-  function showFastrrCheckoutModal(amount) {
-    const existing = document.getElementById('FastrrModal');
+  // Normal Standard Checkout Modal
+  function showCheckoutModal(amount, summaryText) {
+    const existing = document.getElementById('NormalCheckoutModal');
     if (existing) existing.remove();
 
     const modalHtml = `
-      <div id="FastrrModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
-        <div style="background:#FFFFFF; border-radius:12px; max-width:420px; width:100%; padding:24px; box-shadow:var(--shadow-lg); position:relative; font-family:var(--font-family);">
-          <button id="FastrrModalClose" style="position:absolute; top:16px; right:16px; background:none; border:none; font-size:1.1rem; cursor:pointer; color:#666;">✕</button>
+      <div id="NormalCheckoutModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:999; display:flex; align-items:center; justify-content:center; padding:16px;">
+        <div style="background:#FFFFFF; border-radius:12px; max-width:440px; width:100%; padding:24px; box-shadow:var(--shadow-lg); position:relative; font-family:var(--font-family); max-height:92vh; overflow-y:auto;">
+          <button id="CheckoutModalClose" style="position:absolute; top:16px; right:16px; background:none; border:none; font-size:1.1rem; cursor:pointer; color:#666;">✕</button>
           
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
-            <span style="background:var(--color-primary); color:#FFF; font-weight:800; font-size:0.6875rem; padding:3px 8px; border-radius:4px; letter-spacing:0.05em;">FASTRR</span>
-            <span style="font-weight:700; color:var(--color-primary); font-size:0.9375rem;">1-Click Express Checkout</span>
+          <h3 style="font-weight:800; color:var(--color-primary); font-size:1.15rem; margin-bottom:4px;">Checkout</h3>
+          <p style="font-size:0.8125rem; color:var(--color-text-muted); margin-bottom:16px;">${summaryText || 'Your MAA KI KALA Order'}</p>
+
+          <div style="margin-bottom:12px;">
+            <label style="font-size:0.72rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px;">Full Name</label>
+            <input type="text" id="ChkName" placeholder="Recipient full name" style="width:100%; padding:9px 12px; border:1px solid #DCDCDC; border-radius:6px; font-size:0.875rem;">
           </div>
-          <p style="font-size:0.8125rem; color:var(--color-text-muted); margin-bottom:20px;">Pre-filled delivery details across India</p>
-          
-          <div style="margin-bottom:14px;">
-            <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:4px; color:var(--color-text);">Mobile Number</label>
-            <input type="tel" id="FastrrPhoneInput" value="+91 9501177705" style="width:100%; padding:10px 12px; border:1px solid #DCDCDC; border-radius:6px; font-size:0.875rem;">
+
+          <div style="margin-bottom:12px;">
+            <label style="font-size:0.72rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px;">Mobile Number</label>
+            <input type="tel" id="ChkPhone" placeholder="+91 98765 43210" style="width:100%; padding:9px 12px; border:1px solid #DCDCDC; border-radius:6px; font-size:0.875rem;">
           </div>
 
           <div style="margin-bottom:14px;">
-            <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:4px; color:var(--color-text);">Shipping Address</label>
-            <input type="text" id="FastrrAddressInput" value="Flat 402, Green Park Avenue, New Delhi - 110016" style="width:100%; padding:10px 12px; border:1px solid #DCDCDC; border-radius:6px; font-size:0.875rem;">
+            <label style="font-size:0.72rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px;">Delivery Address & PIN Code</label>
+            <textarea id="ChkAddr" rows="2" placeholder="House / Flat, Street, City, PIN Code" style="width:100%; padding:9px 12px; border:1px solid #DCDCDC; border-radius:6px; font-size:0.875rem;"></textarea>
           </div>
 
-          <div style="margin-bottom:18px;">
-            <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:6px; color:var(--color-text);">Payment Option</label>
+          <div style="margin-bottom:16px;">
+            <label style="font-size:0.72rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:6px;">Payment Method</label>
             <div style="display:flex; gap:10px;">
               <label style="flex:1; border:1px solid var(--color-primary); background:#FAFAFA; padding:10px; border-radius:6px; font-size:0.8125rem; font-weight:700; display:flex; align-items:center; gap:6px; cursor:pointer;">
                 <input type="radio" name="payMethod" checked> UPI / Card
@@ -1092,44 +1295,42 @@
             </div>
           </div>
 
-          <div style="border-top:1px solid #EEEEEE; padding-top:14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-weight:600; color:var(--color-text-muted); font-size:0.875rem;">Amount Payable</span>
+          <div style="border-top:1px solid #EEEEEE; padding-top:12px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:600; color:var(--color-text-muted); font-size:0.875rem;">Total Payable</span>
             <span style="font-weight:800; font-size:1.25rem; color:var(--color-primary);">₹${amount.toLocaleString('en-IN')}</span>
           </div>
 
-          <button id="FastrrConfirmBtn" style="width:100%; background:var(--color-primary); color:#FFFFFF; font-weight:700; padding:13px; border:none; border-radius:24px; font-size:0.875rem; cursor:pointer; letter-spacing:0.02em;">
-            Confirm & Complete Order
+          <button id="CheckoutConfirmBtn" class="btn-primary" style="width:100%; justify-content:center;">
+            Place Order
           </button>
         </div>
       </div>
     `;
 
     document.body.insertAdjacentHTML('beforeend', modalHtml);
-    const modal = document.getElementById('FastrrModal');
-    const closeBtn = document.getElementById('FastrrModalClose');
-    const confirmBtn = document.getElementById('FastrrConfirmBtn');
+    const modal = document.getElementById('NormalCheckoutModal');
+    const closeBtn = document.getElementById('CheckoutModalClose');
+    const confirmBtn = document.getElementById('CheckoutConfirmBtn');
 
     closeBtn.addEventListener('click', () => modal.remove());
     confirmBtn.addEventListener('click', () => {
-      confirmBtn.innerHTML = 'Securing order...';
+      confirmBtn.textContent = 'Placing order...';
       confirmBtn.disabled = true;
       setTimeout(() => {
         modal.innerHTML = `
           <div style="background:#FFFFFF; border-radius:12px; max-width:400px; width:100%; padding:36px 24px; text-align:center; font-family:var(--font-family);">
             <div style="width:48px; height:48px; border-radius:50%; background:var(--color-accent-green-bg); color:var(--color-accent-green); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
-            <h3 style="font-size:1.35rem; font-weight:800; color:var(--color-primary); margin-bottom:8px;">Order Confirmed</h3>
+            <h3 style="font-size:1.35rem; font-weight:800; margin-bottom:8px;">Order Confirmed</h3>
             <p style="font-size:0.875rem; color:var(--color-text-muted); margin-bottom:20px; line-height:1.5;">
               Order #MKK-${Math.floor(100000 + Math.random() * 900000)} has been placed.<br>
-              Our artisan mothers have begun crafting your pieces with care.
+              Our artisan mothers have begun preparing your pieces with care.
             </p>
-            <div style="background:#FAFAFA; border:1px solid #EEEEEE; padding:12px; border-radius:6px; font-size:0.8125rem; font-weight:600; color:var(--color-accent-green); margin-bottom:24px;">
-              Dispatching within 48 Hours • WhatsApp Notification Sent
+            <div style="background:#FAFAFA; border:1px solid #EEEEEE; padding:12px; border-radius:6px; font-size:0.8125rem; font-weight:600; color:var(--color-accent-green); margin-bottom:20px;">
+              Dispatching within 48 Hours • PAN India Tracking
             </div>
-            <button onclick="document.getElementById('FastrrModal').remove(); window.closeCartDrawer();" class="btn-primary" style="width:100%; justify-content:center;">Continue Shopping</button>
+            <button onclick="document.getElementById('NormalCheckoutModal').remove(); window.closeCartDrawer();" class="btn-primary" style="width:100%; justify-content:center;">Continue Shopping</button>
           </div>
         `;
         StoreState.cart = [];
@@ -1138,7 +1339,6 @@
     });
   }
 
-  // Pincode Validator
   window.checkPincode = function (inputId, resultId) {
     const input = document.getElementById(inputId);
     const result = document.getElementById(resultId);
@@ -1153,25 +1353,20 @@
 
     const d = new Date();
     d.setDate(d.getDate() + 3);
-    const options = { weekday: 'short', month: 'short', day: 'numeric' };
-    const dateStr = d.toLocaleDateString('en-IN', options);
+    const dateStr = d.toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' });
 
     result.className = 'pincode-result success';
     result.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
       <span>Express Delivery available to <strong>${pin}</strong> by <strong>${dateStr}</strong> (Cash on Delivery Available)</span>
     `;
     result.style.display = 'flex';
   };
 
-  // Bundle Calculator
   window.updateBundleTotal = function () {
     const checkboxes = document.querySelectorAll('.bundle-checkbox:checked');
     let total = 0;
     let mrp = 0;
-
     checkboxes.forEach(cb => {
       total += parseInt(cb.dataset.price, 10);
       mrp += parseInt(cb.dataset.mrp, 10);
@@ -1180,15 +1375,13 @@
     const totalEl = document.getElementById('BundleTotalPrice');
     const mrpEl = document.getElementById('BundleMrpCrossed');
     const saveEl = document.getElementById('BundleSavingsVal');
-
     if (totalEl) totalEl.textContent = '₹' + total.toLocaleString('en-IN');
     if (mrpEl) mrpEl.textContent = '₹' + mrp.toLocaleString('en-IN');
     if (saveEl) saveEl.textContent = '₹' + (mrp - total).toLocaleString('en-IN');
   };
 
   window.addBundleToCart = function () {
-    const checkboxes = document.querySelectorAll('.bundle-checkbox:checked');
-    checkboxes.forEach(cb => {
+    document.querySelectorAll('.bundle-checkbox:checked').forEach(cb => {
       window.addToCart({
         id: cb.dataset.id,
         title: cb.dataset.title,
@@ -1222,15 +1415,18 @@
     });
   }
 
-  if (cartTriggers) {
-    cartTriggers.forEach(btn => btn.addEventListener('click', openCart));
+  if (headerSearchForm) {
+    headerSearchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const q = headerSearchInput ? headerSearchInput.value.trim() : '';
+      openSearch(q);
+    });
   }
+
+  if (cartTriggers) cartTriggers.forEach(btn => btn.addEventListener('click', openCart));
   if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCart);
   if (cartOverlay) cartOverlay.addEventListener('click', closeCart);
 
-  if (searchTriggerBtns) {
-    searchTriggerBtns.forEach(btn => btn.addEventListener('click', openSearch));
-  }
   if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearch);
   if (searchModal) {
     searchModal.addEventListener('click', function (e) {
@@ -1265,8 +1461,7 @@
       const removeBtn = e.target.closest('.js-item-remove');
 
       if (plusBtn) {
-        const index = parseInt(plusBtn.dataset.index, 10);
-        StoreState.cart[index].quantity += 1;
+        StoreState.cart[parseInt(plusBtn.dataset.index, 10)].quantity += 1;
         renderCart();
       } else if (minusBtn) {
         const index = parseInt(minusBtn.dataset.index, 10);
@@ -1277,134 +1472,83 @@
         }
         renderCart();
       } else if (removeBtn) {
-        const index = parseInt(removeBtn.dataset.index, 10);
-        StoreState.cart.splice(index, 1);
+        StoreState.cart.splice(parseInt(removeBtn.dataset.index, 10), 1);
         renderCart();
       }
     });
   }
 
-  if (fastrrCheckoutBtn) {
-    fastrrCheckoutBtn.addEventListener('click', function () {
+  if (primaryCheckoutBtn) {
+    primaryCheckoutBtn.addEventListener('click', function () {
       const subtotal = getSubtotal();
       if (subtotal === 0) {
-        alert('Please add items to your basket first.');
+        alert('Please add items to your cart first.');
         return;
       }
-      showFastrrCheckoutModal(subtotal);
+      showCheckoutModal(subtotal, `${getTotalItems()} item(s) in your cart`);
     });
   }
 
-  // WebMCP In-Browser Agent Tool Registration
   function registerWebMcpTools() {
     if (typeof navigator === 'undefined' || !navigator.modelContext || typeof navigator.modelContext.registerTool !== 'function') {
       return;
     }
-
     const tools = [
       {
         name: 'search_crochet_products',
-        description: 'Search MAA KI KALA handcrafted crochet products by keyword or category.',
+        description: 'Search MAA KI KALA handcrafted crochet products (Flower Pots, Bouquets, Keychains).',
         inputSchema: {
           type: 'object',
           properties: {
-            query: { type: 'string', description: 'Search keyword (e.g. sunflower, panda, avocado, star)' },
-            category: { type: 'string', description: 'Optional category name' }
+            query: { type: 'string', description: 'Search keyword' },
+            category: { type: 'string', description: 'Category: Flower Pots, Bouquets, or Keychains' }
           }
         },
         execute: async function (args) {
           const q = ((args && args.query) || '').toLowerCase().trim();
           const cat = ((args && args.category) || '').toLowerCase().trim();
-          const matches = CrochetCatalog.filter(function (p) {
-            const matchQ = !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
-            const matchC = !cat || p.category.toLowerCase() === cat;
-            return matchQ && matchC;
-          }).map(function (p) {
-            return { id: p.id, title: p.title, category: p.category, priceINR: p.price, mrpINR: p.mrp, image: p.image };
-          });
+          const matches = CrochetCatalog.filter(p =>
+            (!q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)) &&
+            (!cat || p.category.toLowerCase() === cat)
+          ).map(p => ({ id: p.id, title: p.title, category: p.category, priceINR: p.price, mrpINR: p.mrp, colors: p.variants ? p.variants.map(v => v.name) : [] }));
           return { content: [{ type: 'text', text: JSON.stringify(matches) }] };
         }
       },
       {
         name: 'get_product_details',
-        description: 'Get full details, pricing, and 6 studio angle image paths for a specific crochet product.',
-        inputSchema: {
-          type: 'object',
-          properties: {
-            productId: { type: 'string', description: 'Product ID slug (e.g. potted-sunflower)' }
-          },
-          required: ['productId']
-        },
+        description: 'Get details, pricing, available colors, and studio images for a product.',
+        inputSchema: { type: 'object', properties: { productId: { type: 'string' } }, required: ['productId'] },
         execute: async function (args) {
-          const p = CrochetCatalog.find(function (item) { return item.id === (args && args.productId); });
-          if (!p) {
-            return { content: [{ type: 'text', text: JSON.stringify({ error: 'Product not found' }) }] };
-          }
-          return { content: [{ type: 'text', text: JSON.stringify(p) }] };
+          const p = CrochetCatalog.find(item => item.id === (args && args.productId));
+          return { content: [{ type: 'text', text: JSON.stringify(p || { error: 'Not found' }) }] };
         }
       },
       {
         name: 'add_to_gifting_basket',
-        description: 'Add a handcrafted crochet item to the shopping basket by productId and quantity.',
-        inputSchema: {
-          type: 'object',
-          properties: {
-            productId: { type: 'string', description: 'Product ID slug' },
-            quantity: { type: 'number', description: 'Quantity to add (default 1)' }
-          },
-          required: ['productId']
-        },
+        description: 'Add a product to the shopping cart.',
+        inputSchema: { type: 'object', properties: { productId: { type: 'string' }, quantity: { type: 'number' } }, required: ['productId'] },
         execute: async function (args) {
-          const p = CrochetCatalog.find(function (item) { return item.id === (args && args.productId); });
-          if (!p) {
-            return { content: [{ type: 'text', text: JSON.stringify({ error: 'Product not found' }) }] };
-          }
+          const p = CrochetCatalog.find(item => item.id === (args && args.productId));
+          if (!p) return { content: [{ type: 'text', text: JSON.stringify({ error: 'Not found' }) }] };
           window.addToCart({ id: p.id, title: p.title, price: p.price, mrp: p.mrp, image: p.image, category: p.category, quantity: (args && args.quantity) || 1 });
           return { content: [{ type: 'text', text: JSON.stringify({ added: p.title, subtotalINR: getSubtotal(), totalItems: getTotalItems() }) }] };
         }
       },
       {
         name: 'check_pincode_delivery',
-        description: 'Check estimated PAN India express delivery date and Cash on Delivery availability for a 6-digit PIN code.',
-        inputSchema: {
-          type: 'object',
-          properties: {
-            pincode: { type: 'string', description: '6-digit Indian PIN code' }
-          },
-          required: ['pincode']
-        },
+        description: 'Check estimated delivery and COD availability for a 6-digit Indian PIN code.',
+        inputSchema: { type: 'object', properties: { pincode: { type: 'string' } }, required: ['pincode'] },
         execute: async function (args) {
           const pin = String((args && args.pincode) || '').trim();
-          if (!/^\d{6}$/.test(pin)) {
-            return { content: [{ type: 'text', text: JSON.stringify({ valid: false, message: 'Invalid 6-digit Indian PIN code' }) }] };
-          }
-          const d = new Date();
-          d.setDate(d.getDate() + 3);
-          return {
-            content: [{
-              type: 'text',
-              text: JSON.stringify({
-                valid: true,
-                pincode: pin,
-                estimatedDelivery: d.toDateString(),
-                codAvailable: true
-              })
-            }]
-          };
+          if (!/^\d{6}$/.test(pin)) return { content: [{ type: 'text', text: JSON.stringify({ valid: false }) }] };
+          const d = new Date(); d.setDate(d.getDate() + 3);
+          return { content: [{ type: 'text', text: JSON.stringify({ valid: true, pincode: pin, estimatedDelivery: d.toDateString(), codAvailable: true }) }] };
         }
       }
     ];
-
-    tools.forEach(function (tool) {
-      try {
-        navigator.modelContext.registerTool(tool);
-      } catch (err) {
-        // Ignore duplicate registration on hot reload
-      }
-    });
+    tools.forEach(tool => { try { navigator.modelContext.registerTool(tool); } catch (e) {} });
   }
 
-  // Expose catalog for debugging / inspection
   window.MaaKiKalaCatalog = CrochetCatalog;
 
   function initStore() {

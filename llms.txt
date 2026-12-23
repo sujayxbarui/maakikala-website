@@ -1,12 +1,12 @@
 # MAA KI KALA (Mother's Art)
 
-> Handcrafted crochet flowers, potted blooms, amigurumi charms, and keepsake gifts woven by Indian mother artisans. Delivered across India with Cash on Delivery and UPI support.
+> Handcrafted crochet flowers, potted blooms, bouquets, and keepsake keychains woven by Indian mother artisans. Delivered across India with UPI, Card, and Cash on Delivery support.
 
 MAA KI KALA replaces perishable flowers and mass-produced trinkets with everlasting handmade crochet creations crafted from 100% soft milk cotton yarn.
 
 ## Key Pages
 
-- [Storefront Home](https://maakikala.com/): Full 33-SKU catalog with category shelves, live search, bundle builder, and PIN code delivery estimator.
+- [Storefront Home](https://maakikala.com/): Full 30-SKU catalog across Flower Pots, Bouquets, and Keychains with color swatches, horizontal shelves, live search, bundle builder, and PIN code delivery estimator.
 - [Markdown Storefront](https://maakikala.com/index.md): Token-efficient Markdown representation of the entire catalog.
 - [Our Artisan Story (About Us)](https://maakikala.com/about.html): Mission, Indian mother artisans, and milk cotton yarn craft standards.
 - [Contact Us](https://maakikala.com/contact.html): Customer support (`care@maakikala.com`, `+91 9501177705`), bulk gifting inquiries, and message form.
@@ -15,50 +15,43 @@ MAA KI KALA replaces perishable flowers and mass-produced trinkets with everlast
 - [Terms of Service](https://maakikala.com/terms.html): Store terms, pricing, and legal conditions.
 - [Privacy Policy](https://maakikala.com/privacy.html): Data collection, cookies, and customer privacy rights.
 
-## Product Catalog (33 Handcrafted Crochet SKUs)
+## Product Catalog (30 Handcrafted Crochet SKUs)
 
-### Florals & Desk (2)
+### Flower Pots (1)
 - Maa Ki Dua - Potted Crochet Sunflower — ₹499 (MRP ₹699)
-- Sunshine Smiley Flower Keychain — ₹249 (MRP ₹349)
 
-### Characters & Animals (11)
-- Little Chick Holding Pink Flower Keychain — ₹349 (MRP ₹499)
-- Floppy-Ear Bunny with Pink Heart Plush Keychain — ₹399 (MRP ₹549)
+### Bouquets — Demo Collection (5)
+- Single Crimson Rose Crochet Bouquet (Demo) — ₹299 (MRP ₹399)
+- Double Sunflower & Forget-Me-Not Bouquet (Demo) — ₹699 (MRP ₹899)
+- Pastel Tulip Crochet Bouquet - Set of 3 (Demo) — ₹599 (MRP ₹799)
+- Jumbo Sunshine & Rose Luxe Bouquet (Demo) — ₹1299 (MRP ₹1799)
+- Lavender & Daisy Keepsake Bouquet (Demo) — ₹449 (MRP ₹599)
+
+### Keychains — Deduplicated with Color Variants (24)
+- Smiley Star Crochet Keychain (Blush Pink, Sky Blue, Ivory Cream, Butter Cream, Soft Lavender) — ₹219 (MRP ₹319)
+- Frosted Donut Crochet Keychain (Strawberry Pink, Choco Cream, Golden Glaze) — ₹249 (MRP ₹349)
+- Smiling Corn Crochet Keychain (Golden Orange, Sunny Yellow) — ₹269 (MRP ₹379)
+- Soccer Football Crochet Keychain (Classic Hexagon, Geometric Panel) — ₹249 (MRP ₹349)
+- Sunshine Smiley Flower Keychain — ₹249 (MRP ₹349)
+- Happy Smiling Avocado Crochet Keychain — ₹299 (MRP ₹449)
+- Pearl-Strapped Crimson Cherries Keychain — ₹329 (MRP ₹479)
+- Nazar Battu - Evil Eye Protection Keychain — ₹249 (MRP ₹349)
+- Floppy-Ear Bunny with Pink Heart Keychain — ₹399 (MRP ₹549)
 - Full-Body Crochet Panda Keychain — ₹349 (MRP ₹499)
-- Cute Crochet Panda Face Bag Charm — ₹249 (MRP ₹349)
-- Blue Robot Cat Inspired Crochet Keychain — ₹299 (MRP ₹449)
-- Web-Hero Full Plush Crochet Charm — ₹399 (MRP ₹599)
+- Cute Crochet Panda Face Keychain — ₹249 (MRP ₹349)
+- Little Chick Holding Pink Flower Keychain — ₹349 (MRP ₹499)
+- Blue Robot Cat Crochet Keychain — ₹299 (MRP ₹449)
+- Web-Hero Full Plush Crochet Keychain — ₹399 (MRP ₹599)
 - Crimson Web-Mask Crochet Keychain — ₹279 (MRP ₹399)
 - Chubby Crochet Penguin Keychain — ₹299 (MRP ₹429)
 - Cream Mouse with Blush Ears Keychain — ₹269 (MRP ₹379)
-- Sunshine Yellow Crochet Octopus Charm — ₹299 (MRP ₹449)
+- Sunshine Yellow Crochet Octopus Keychain — ₹299 (MRP ₹449)
 - Little Sea Turtle Crochet Keychain — ₹299 (MRP ₹429)
-
-### Fruits & Desserts (10)
-- Happy Smiling Avocado Crochet Keychain — ₹299 (MRP ₹449)
-- Pearl-Strapped Crimson Cherries Bag Charm — ₹329 (MRP ₹479)
 - Juicy Crochet Strawberry Keychain — ₹229 (MRP ₹329)
 - Golden Textured Pineapple Keychain — ₹279 (MRP ₹399)
-- Berry Frosting Crochet Cupcake Charm — ₹299 (MRP ₹429)
-- Strawberry Frosted Crochet Donut Keychain — ₹249 (MRP ₹349)
-- Choco-Swirl Cream Donut Keychain — ₹249 (MRP ₹349)
-- Golden Glaze Pastry Crochet Charm — ₹249 (MRP ₹349)
-- Golden-Orange Smiling Corn Keychain — ₹269 (MRP ₹379)
-- Sunny Yellow Smiling Corn Keychain — ₹269 (MRP ₹379)
-
-### Celestial & Stars (8)
-- Nazar Battu - Evil Eye Protection Keychain — ₹249 (MRP ₹349)
-- Sleepy Crescent Moon Crochet Charm — ₹249 (MRP ₹349)
+- Berry Frosting Crochet Cupcake Keychain — ₹299 (MRP ₹429)
+- Sleepy Crescent Moon Crochet Keychain — ₹249 (MRP ₹349)
 - Radiant Smiling Sun Crochet Keychain — ₹249 (MRP ₹349)
-- Sky Blue Smiley Star Keychain — ₹229 (MRP ₹329)
-- Blush Pink Smiley Star Keychain — ₹229 (MRP ₹329)
-- Ivory Cream Smiley Star Keychain — ₹229 (MRP ₹329)
-- Classic Minimalist Cream Star Keychain — ₹199 (MRP ₹299)
-- Soft Lavender Crochet Star Keychain — ₹219 (MRP ₹319)
-
-### Sports & Classic (2)
-- Classic Soccer Football Crochet Keychain — ₹249 (MRP ₹349)
-- Monochrome Geometric Ball Keychain — ₹229 (MRP ₹329)
 
 ## Machine-Readable Endpoints
 

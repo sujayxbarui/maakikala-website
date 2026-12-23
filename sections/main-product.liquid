@@ -74,9 +74,9 @@
           <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
             Add to Gifting Basket
           </button>
-          <button type="button" class="btn-fastrr-checkout" onclick="showFastrrCheckoutModal({{ product.price | divided_by: 100 }})">
-            <span>Buy Now with Fastrr 1-Click</span>
-            <span class="fastrr-badge">UPI / COD</span>
+          <button type="button" class="btn-checkout-primary" onclick="if (typeof showCheckoutModal === 'function') showCheckoutModal({{ product.price | divided_by: 100 }}); else window.location.href='/checkout';">
+            <span>Buy Now</span>
+            <span class="checkout-badge">UPI / Card / COD</span>
           </button>
         </form>
 

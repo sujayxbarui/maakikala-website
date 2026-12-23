@@ -42,15 +42,15 @@
       <span id="CartSubtotalVal" class="cart-subtotal-val">₹0.00</span>
     </div>
 
-    <!-- Fastrr 1-Click Buy Button -->
-    <button id="FastrrCheckoutBtn" class="btn-fastrr-checkout">
-      <span>Buy with Fastrr 1-Click</span>
-      <span class="fastrr-badge">UPI / COD</span>
+    <!-- Primary Checkout Button -->
+    <button id="PrimaryCheckoutBtn" class="btn-checkout-primary" onclick="if (typeof showCheckoutModal === 'function') showCheckoutModal(); else window.location.href='/checkout';">
+      <span>Proceed to Checkout</span>
+      <span class="checkout-badge">UPI / Card / COD</span>
     </button>
 
     <!-- Standard Shopify Checkout Link -->
     <a href="/checkout" class="btn-standard-checkout">
-      Standard Checkout
+      Continue to Shipping &amp; Payment
     </a>
 
     <div style="margin-top: 10px; text-align: center; font-size: 0.6875rem; color: var(--color-text-light);">
