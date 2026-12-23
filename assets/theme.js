@@ -625,30 +625,7 @@
     }
   };
 
-  // Scroll Shelf Carousel Left / Right
-  window.scrollShelf = function (shelfId, direction) {
-    const el = document.getElementById(shelfId);
-    if (!el) return;
-    const scrollAmount = Math.max(el.clientWidth * 0.8, 280);
-    el.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
-  };
-
-  window.scrollCategoryBar = function (direction) {
-    const track = document.getElementById('CategoriesMarqueeTrack');
-    const viewport = document.getElementById('CategoriesViewport');
-    if (!viewport || !track) return;
-    // Pause auto animation temporarily when manually nudging
-    track.style.animation = 'none';
-    viewport.style.overflowX = 'auto';
-    viewport.scrollBy({ left: direction * 260, behavior: 'smooth' });
-  };
-
-  window.toggleShelfExpand = function (catName) {
-    StoreState.expandedShelves[catName] = !StoreState.expandedShelves[catName];
-    renderCatalogGrid();
-  };
-
-  // Render Organized Category Shelves (Single-Line Scrolling Carousel when > 4 items!)
+  // Render Organized Category Shelves (Clean Multi-Row Grids, No Horizontal Scrolling)
   function renderCatalogGrid() {
     if (!productGridEl) return;
 
@@ -688,28 +665,9 @@
 
     const useShelves = StoreState.activeCategory === 'All' && StoreState.activeSort === 'featured' && !cleanQuery;
     if (useShelves) {
-      productGridEl.innerHTML = CATEGORY_ORDER.map((catName, idx) => {
+      productGridEl.innerHTML = CATEGORY_ORDER.map(catName => {
         const shelfItems = items.filter(p => p.category === catName);
         if (!shelfItems.length) return '';
-
-        const needsCarousel = shelfItems.length > 4 && !StoreState.expandedShelves[catName];
-        const shelfTrackId = `ShelfTrack_${idx}`;
-        const containerClass = needsCarousel ? 'product-row-scroll' : 'product-grid';
-
-        const arrowsHtml = needsCarousel ? `
-          <button type="button" class="carousel-arrow-btn carousel-arrow-prev" onclick="window.scrollShelf('${shelfTrackId}', -1)" aria-label="Scroll left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button type="button" class="carousel-arrow-btn carousel-arrow-next" onclick="window.scrollShelf('${shelfTrackId}', 1)" aria-label="Scroll right">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        ` : '';
-
-        const toggleBtnHtml = shelfItems.length > 4 ? `
-          <button type="button" class="shelf-view-toggle-btn" onclick="window.toggleShelfExpand('${catName}')">
-            ${StoreState.expandedShelves[catName] ? 'Show Carousel' : `View All (${shelfItems.length})`}
-          </button>
-        ` : '';
 
         return `
           <div class="catalog-shelf">
@@ -718,13 +676,9 @@
                 <h3 class="catalog-shelf-title">${catName}</h3>
                 <span class="catalog-shelf-count">${shelfItems.length} ${shelfItems.length === 1 ? 'item' : 'items'}</span>
               </div>
-              ${toggleBtnHtml}
             </div>
-            <div class="carousel-wrapper">
-              ${arrowsHtml}
-              <div id="${shelfTrackId}" class="${containerClass}" style="width:100%;">
-                ${shelfItems.map(buildProductCardHtml).join('')}
-              </div>
+            <div class="product-grid">
+              ${shelfItems.map(buildProductCardHtml).join('')}
             </div>
           </div>
         `;
