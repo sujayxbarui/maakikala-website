@@ -5,7 +5,6 @@ const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
 
 const FILES_TO_COPY = [
-  'index.html',
   'about.html',
   'contact.html',
   'shipping.html',
