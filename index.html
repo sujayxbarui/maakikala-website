@@ -31,7 +31,7 @@
             "description": "Indian handcrafted crochet gifting brand creating everlasting flower pots, bouquets, and keepsake keychains woven by home-based mother artisans.",
             "email": "care@maakikala.com",
             "telephone": "+91-9501177705",
-            "priceRange": "₹219 - ₹1299",
+            "priceRange": "₹149 - ₹1129",
             "address": { "@type": "PostalAddress", "addressCountry": "IN" },
             "contactPoint": {
               "@type": "ContactPoint",
@@ -70,7 +70,7 @@
             "@type": "ItemList",
             "@id": "https://maakikala.com/#catalog",
             "name": "Maa Ki Kala Crochet Creations",
-            "numberOfItems": 30,
+            "numberOfItems": 32,
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -81,7 +81,7 @@
                   "image": "https://maakikala.com/assets/Potted_Sunflower/01_front.png",
                   "description": "Hand-crocheted sunflower in a woven ruffled yarn pot made with soft milk cotton yarn.",
                   "brand": { "@type": "Brand", "name": "MAA KI KALA" },
-                  "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "499", "availability": "https://schema.org/InStock", "url": "https://maakikala.com/#featured-products" }
+                  "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "249", "availability": "https://schema.org/InStock", "url": "https://maakikala.com/#featured-products" }
                 }
               },
               {
@@ -93,7 +93,7 @@
                   "image": "https://maakikala.com/assets/Pink_Smiley_Star/01_front.png",
                   "description": "Plush crochet star keychain available in 5 pastel colors.",
                   "brand": { "@type": "Brand", "name": "MAA KI KALA" },
-                  "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "219", "availability": "https://schema.org/InStock", "url": "https://maakikala.com/#featured-products" }
+                  "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "149", "availability": "https://schema.org/InStock", "url": "https://maakikala.com/#featured-products" }
                 }
               }
             ]
@@ -105,7 +105,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/theme.css?v=20261223v7">
+    <link rel="stylesheet" href="assets/theme.css?v=20261224v8">
   </head>
   <body>
 
@@ -202,12 +202,13 @@
           <nav>
             <ul class="nav-menu">
               <li><a href="/" class="nav-link active">Home</a></li>
-              <li><a href="#featured-products" class="nav-link" onclick="window.filterCatalogByCategory('All')">Catalogue</a></li>
+              <li><a href="#featured-products" class="nav-link" onclick="window.filterCatalogByCategory('All')">All Creations</a></li>
               <li><a href="#featured-products" class="nav-link" onclick="window.filterCatalogByCategory('Flower Pots')">Flower Pots</a></li>
               <li><a href="#featured-products" class="nav-link" onclick="window.filterCatalogByCategory('Bouquets')">Bouquets</a></li>
               <li><a href="#featured-products" class="nav-link" onclick="window.filterCatalogByCategory('Keychains')">Keychains</a></li>
               <li><a href="contact.html" class="nav-link">Contact</a></li>
               <li><a href="about.html" class="nav-link">About Us</a></li>
+              <li><a href="terms.html" class="nav-link">Terms</a></li>
             </ul>
           </nav>
         </div>
@@ -229,7 +230,7 @@
             <span class="category-bubble-title">Flower Pots</span>
           </div>
           <div class="category-bubble-item" onclick="window.filterCatalogByCategory('Bouquets')">
-            <div class="category-bubble-img-wrap"><img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=300&q=80" alt="Bouquets" class="category-bubble-img"></div>
+            <div class="category-bubble-img-wrap"><img src="assets/Bouquet_Five_Sunflowers/01_front.jpg" alt="Bouquets" class="category-bubble-img"></div>
             <span class="category-bubble-title">Bouquets</span>
           </div>
           <div class="category-bubble-item" onclick="window.filterCatalogByCategory('Keychains')">
@@ -262,8 +263,8 @@
         <div class="catalog-toolbar">
           <div class="filter-pills">
             <button type="button" class="filter-pill-btn js-category-filter active" data-category="All">All Categories</button>
-            <button type="button" class="filter-pill-btn js-category-filter" data-category="Flower Pots">Flower Pots (1)</button>
-            <button type="button" class="filter-pill-btn js-category-filter" data-category="Bouquets">Bouquets (5)</button>
+            <button type="button" class="filter-pill-btn js-category-filter" data-category="Flower Pots">Flower Pots (4)</button>
+            <button type="button" class="filter-pill-btn js-category-filter" data-category="Bouquets">Bouquets (4)</button>
             <button type="button" class="filter-pill-btn js-category-filter" data-category="Keychains">Keychains (24)</button>
           </div>
 
@@ -277,7 +278,7 @@
             </div>
 
             <div class="catalog-sort-wrap">
-              <span id="CatalogCountLabel" style="font-weight: 600;">Showing 30 of 30 products</span>
+              <span id="CatalogCountLabel" style="font-weight: 600;">Showing 32 of 32 products</span>
               <select id="CatalogSortSelect" class="catalog-sort-select" aria-label="Sort products">
                 <option value="featured">Sort: Category Shelves</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -310,9 +311,9 @@
                 <img src="assets/Potted_Sunflower/01_front.png" alt="Potted Crochet Sunflower">
                 <div class="bundle-item-info-wrap">
                   <div class="bundle-item-title">Potted Sunflower</div>
-                  <div class="bundle-item-price">₹499</div>
+                  <div class="bundle-item-price">₹249</div>
                   <label class="bundle-item-check">
-                    <input type="checkbox" checked class="bundle-checkbox" data-id="potted-sunflower" data-title="Maa Ki Dua - Potted Crochet Sunflower" data-price="499" data-mrp="699" data-img="assets/Potted_Sunflower/01_front.png" onchange="updateBundleTotal()"> Primary item
+                    <input type="checkbox" checked class="bundle-checkbox" data-id="potted-sunflower" data-title="Maa Ki Dua - Potted Crochet Sunflower" data-price="249" data-mrp="399" data-img="assets/Potted_Sunflower/01_front.png" onchange="updateBundleTotal()"> Primary item
                   </label>
                 </div>
               </div>
@@ -323,9 +324,9 @@
                 <img src="assets/Avocado%202/01_front.png" alt="Smiling Avocado Keychain">
                 <div class="bundle-item-info-wrap">
                   <div class="bundle-item-title">Avocado Keychain</div>
-                  <div class="bundle-item-price">₹299</div>
+                  <div class="bundle-item-price">₹189</div>
                   <label class="bundle-item-check">
-                    <input type="checkbox" checked class="bundle-checkbox" data-id="avocado-2" data-title="Happy Smiling Avocado Crochet Keychain" data-price="299" data-mrp="449" data-img="assets/Avocado%202/01_front.png" onchange="updateBundleTotal()"> Add Keychain
+                    <input type="checkbox" checked class="bundle-checkbox" data-id="avocado-2" data-title="Happy Smiling Avocado Crochet Keychain" data-price="189" data-mrp="299" data-img="assets/Avocado%202/01_front.png" onchange="updateBundleTotal()"> Add Keychain
                   </label>
                 </div>
               </div>
@@ -336,9 +337,9 @@
                 <img src="assets/Yellow_Smiley_Flower/01_front.png" alt="Smiley Flower Keychain">
                 <div class="bundle-item-info-wrap">
                   <div class="bundle-item-title">Smiley Flower</div>
-                  <div class="bundle-item-price">₹249</div>
+                  <div class="bundle-item-price">₹149</div>
                   <label class="bundle-item-check">
-                    <input type="checkbox" checked class="bundle-checkbox" data-id="yellow-smiley-flower" data-title="Sunshine Smiley Flower Keychain" data-price="249" data-mrp="349" data-img="assets/Yellow_Smiley_Flower/01_front.png" onchange="updateBundleTotal()"> Add Flower
+                    <input type="checkbox" checked class="bundle-checkbox" data-id="yellow-smiley-flower" data-title="Sunshine Smiley Flower Keychain" data-price="149" data-mrp="249" data-img="assets/Yellow_Smiley_Flower/01_front.png" onchange="updateBundleTotal()"> Add Flower
                   </label>
                 </div>
               </div>
@@ -347,13 +348,13 @@
             <div class="bundle-checkout-card">
               <div class="bundle-total-row">
                 <span style="font-size:0.875rem; color:var(--color-text-muted); font-weight:600;">Total Trio Price:</span>
-                <span id="BundleTotalPrice" class="bundle-total-price">₹1,047</span>
+                <span id="BundleTotalPrice" class="bundle-total-price">₹587</span>
               </div>
               <div style="font-size:0.8125rem; color:var(--color-text-light); margin-bottom:6px;">
-                Total MRP: <span id="BundleMrpCrossed" class="bundle-mrp-crossed">₹1,497</span>
+                Total MRP: <span id="BundleMrpCrossed" class="bundle-mrp-crossed">₹947</span>
               </div>
               <span class="bundle-savings-badge">
-                You Save <span id="BundleSavingsVal">₹450</span> (30% OFF)
+                You Save <span id="BundleSavingsVal">₹360</span> (38% OFF)
               </span>
 
               <button type="button" class="btn-primary" style="width: 100%; justify-content: center; margin-bottom: 10px;" onclick="addBundleToCart()">
@@ -571,7 +572,7 @@
         </div>
 
         <div class="footer-bottom">
-          <div>© 2026 <strong>MAA KI KALA (Mother's Art)</strong>. All Rights Reserved. Crafted with love in India.</div>
+          <div>© 2026 <strong>MAAKIKALA</strong>. All Rights Reserved. Crafted with love in India.</div>
           <div style="display: flex; gap: 1rem; align-items: center;">
             <span>100% Secure Payments</span>
             <span>•</span>
@@ -646,7 +647,7 @@
       <div class="cart-drawer-footer">
         <div class="cart-subtotal-row">
           <span class="cart-subtotal-label">Subtotal (Taxes incl.)</span>
-          <span id="CartSubtotalVal" class="cart-subtotal-val">₹499.00</span>
+          <span id="CartSubtotalVal" class="cart-subtotal-val">₹249.00</span>
         </div>
 
         <button id="PrimaryCheckoutBtn" class="btn-checkout-primary">
@@ -663,6 +664,6 @@
       </div>
     </div>
 
-    <script src="assets/theme.js?v=20261223v7"></script>
+    <script src="assets/theme.js?v=20261224v8"></script>
   </body>
 </html>

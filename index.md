@@ -23,49 +23,51 @@ MAA KI KALA is an Indian handcrafted crochet gifting brand creating potted bloom
 
 ---
 
-## Complete 30-SKU Crochet Catalog
+## Complete 32-SKU Crochet Catalog
 
-### Flower Pots (1)
-
-| ID | Product Name | Category | Price (INR) | MRP (INR) |
-| :--- | :--- | :--- | :---: | :---: |
-| `potted-sunflower` | Maa Ki Dua - Potted Crochet Sunflower | Flower Pots | ₹499 | ₹699 |
-
-### Bouquets — Demo Collection (5)
+### Flower Pots (4)
 
 | ID | Product Name | Category | Price (INR) | MRP (INR) |
 | :--- | :--- | :--- | :---: | :---: |
-| `demo-single-rose-bouquet` | Single Crimson Rose Crochet Bouquet (Demo) | Bouquets | ₹299 | ₹399 |
-| `demo-double-sunflower-bouquet` | Double Sunflower & Forget-Me-Not Bouquet (Demo) | Bouquets | ₹699 | ₹899 |
-| `demo-pastel-tulip-bouquet` | Pastel Tulip Crochet Bouquet - Set of 3 (Demo) | Bouquets | ₹599 | ₹799 |
-| `demo-jumbo-luxe-bouquet` | Jumbo Sunshine & Rose Luxe Bouquet (Demo) | Bouquets | ₹1299 | ₹1799 |
-| `demo-lavender-daisy-bouquet` | Lavender & Daisy Keepsake Bouquet (Demo) | Bouquets | ₹449 | ₹599 |
+| `potted-sunflower` | Maa Ki Dua - Potted Crochet Sunflower | Flower Pots | ₹249 | ₹399 |
+| `potted-tulip` | Potted Crimson Tulip Crochet Planter | Flower Pots | ₹249 | ₹399 |
+| `potted-three-flowers` | Trio Daisy & Bluebell Crochet Pot | Flower Pots | ₹289 | ₹449 |
+| `potted-rose` | Potted Velvet Rose Crochet Planter | Flower Pots | ₹249 | ₹399 |
 
-### Keychains — Deduplicated with Color Variants (24)
+### Bouquets (4)
+
+| ID | Product Name | Category | Price (INR) | MRP (INR) |
+| :--- | :--- | :--- | :---: | :---: |
+| `bouquet-picnic-rose` | Pastel Picnic Rose & Lace Crochet Bouquet | Bouquets | ₹899 | ₹1399 |
+| `bouquet-lavender-garden` | Lavender Meadow & Cosmos Crochet Bouquet | Bouquets | ₹999 | ₹1499 |
+| `bouquet-five-sunflowers` | Five Sunflowers & Lilac Ribbon Crochet Bouquet | Bouquets | ₹1099 | ₹1649 |
+| `bouquet-royal-navy` | Royal Navy Lily & Ivory Rose Crochet Bouquet | Bouquets | ₹1129 | ₹1699 |
+
+### Keychains — Small (₹149) & Big Plush (₹189) (24)
 
 | ID | Product Name | Color / Style Variants | Price (INR) | MRP (INR) |
 | :--- | :--- | :--- | :---: | :---: |
-| `smiley-star-keychain` | Smiley Star Crochet Keychain | Blush Pink, Sky Blue, Ivory Cream, Butter Cream, Soft Lavender | ₹219 | ₹319 |
-| `frosted-donut-keychain` | Frosted Donut Crochet Keychain | Strawberry Pink, Choco Cream, Golden Glaze | ₹249 | ₹349 |
-| `smiling-corn-keychain` | Smiling Corn Crochet Keychain | Golden Orange, Sunny Yellow | ₹269 | ₹379 |
-| `soccer-football-keychain` | Soccer Football Crochet Keychain | Classic Hexagon, Geometric Panel | ₹249 | ₹349 |
-| `yellow-smiley-flower` | Sunshine Smiley Flower Keychain | — | ₹249 | ₹349 |
-| `avocado-2` | Happy Smiling Avocado Crochet Keychain | — | ₹299 | ₹449 |
-| `cherries` | Pearl-Strapped Crimson Cherries Keychain | — | ₹329 | ₹479 |
-| `eyeball` | Nazar Battu - Evil Eye Protection Keychain | — | ₹249 | ₹349 |
-| `white-heart-character` | Floppy-Ear Bunny with Pink Heart Keychain | — | ₹399 | ₹549 |
-| `panda-full-body` | Full-Body Crochet Panda Keychain | — | ₹349 | ₹499 |
-| `panda-face` | Cute Crochet Panda Face Keychain | — | ₹249 | ₹349 |
-| `chick-with-flower` | Little Chick Holding Pink Flower Keychain | — | ₹349 | ₹499 |
-| `doraemon` | Blue Robot Cat Crochet Keychain | — | ₹299 | ₹449 |
-| `red-blue-character` | Web-Hero Full Plush Crochet Keychain | — | ₹399 | ₹599 |
-| `red-mask` | Crimson Web-Mask Crochet Keychain | — | ₹279 | ₹399 |
-| `penguin` | Chubby Crochet Penguin Keychain | — | ₹299 | ₹429 |
-| `mouse` | Cream Mouse with Blush Ears Keychain | — | ₹269 | ₹379 |
-| `octopus` | Sunshine Yellow Crochet Octopus Keychain | — | ₹299 | ₹449 |
-| `turtle` | Little Sea Turtle Crochet Keychain | — | ₹299 | ₹429 |
-| `strawberry` | Juicy Crochet Strawberry Keychain | — | ₹229 | ₹329 |
-| `pineapple` | Golden Textured Pineapple Keychain | — | ₹279 | ₹399 |
-| `cupcake` | Berry Frosting Crochet Cupcake Keychain | — | ₹299 | ₹429 |
-| `crescent-moon` | Sleepy Crescent Moon Crochet Keychain | — | ₹249 | ₹349 |
-| `sun-face` | Radiant Smiling Sun Crochet Keychain | — | ₹249 | ₹349 |
+| `smiley-star-keychain` | Smiley Star Crochet Keychain | Blush Pink, Sky Blue, Ivory Cream, Butter Cream, Soft Lavender | ₹149 | ₹249 |
+| `frosted-donut-keychain` | Frosted Donut Crochet Keychain | Strawberry Pink, Choco Cream, Golden Glaze | ₹149 | ₹249 |
+| `smiling-corn-keychain` | Smiling Corn Crochet Keychain | Golden Orange, Sunny Yellow | ₹149 | ₹249 |
+| `soccer-football-keychain` | Soccer Football Crochet Keychain | Classic Hexagon, Geometric Panel | ₹149 | ₹249 |
+| `yellow-smiley-flower` | Sunshine Smiley Flower Keychain | — | ₹149 | ₹249 |
+| `avocado-2` | Happy Smiling Avocado Crochet Keychain | — | ₹189 | ₹299 |
+| `cherries` | Pearl-Strapped Crimson Cherries Keychain | — | ₹189 | ₹299 |
+| `eyeball` | Nazar Battu - Evil Eye Protection Keychain | — | ₹149 | ₹249 |
+| `white-heart-character` | Floppy-Ear Bunny with Pink Heart Keychain | — | ₹189 | ₹299 |
+| `panda-full-body` | Full-Body Crochet Panda Keychain | — | ₹189 | ₹299 |
+| `panda-face` | Cute Crochet Panda Face Keychain | — | ₹149 | ₹249 |
+| `chick-with-flower` | Little Chick Holding Pink Flower Keychain | — | ₹189 | ₹299 |
+| `doraemon` | Blue Robot Cat Crochet Keychain | — | ₹189 | ₹299 |
+| `red-blue-character` | Web-Hero Full Plush Crochet Keychain | — | ₹189 | ₹299 |
+| `red-mask` | Crimson Web-Mask Crochet Keychain | — | ₹149 | ₹249 |
+| `penguin` | Chubby Crochet Penguin Keychain | — | ₹189 | ₹299 |
+| `mouse` | Cream Mouse with Blush Ears Keychain | — | ₹149 | ₹249 |
+| `octopus` | Sunshine Yellow Crochet Octopus Keychain | — | ₹189 | ₹299 |
+| `turtle` | Little Sea Turtle Crochet Keychain | — | ₹189 | ₹299 |
+| `strawberry` | Juicy Crochet Strawberry Keychain | — | ₹149 | ₹249 |
+| `pineapple` | Golden Textured Pineapple Keychain | — | ₹149 | ₹249 |
+| `cupcake` | Berry Frosting Crochet Cupcake Keychain | — | ₹189 | ₹299 |
+| `crescent-moon` | Sleepy Crescent Moon Crochet Keychain | — | ₹149 | ₹249 |
+| `sun-face` | Radiant Smiling Sun Crochet Keychain | — | ₹149 | ₹249 |

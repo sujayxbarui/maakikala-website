@@ -24,113 +24,118 @@
     }));
   }
 
-  function buildDemoImages(urls) {
-    const labels = ['Front View', 'Bouquet Arrangement', 'Gift Wrap View', 'Close-up Detail'];
-    return urls.map((u, idx) => ({
-      src: u,
-      label: labels[idx] || 'Product View'
-    }));
+  function buildSingleImage(src, label) {
+    return [{ src: src, label: label || 'Front View' }];
   }
 
   const RawCatalog = [
-    // ==================== 1. FLOWER POTS (Only Sunflower Crochet Pot) ====================
+    // ==================== 1. FLOWER POTS ====================
     {
       id: 'potted-sunflower',
       folder: 'Potted_Sunflower',
       title: 'Maa Ki Dua - Potted Crochet Sunflower',
-      price: 499,
-      mrp: 699,
+      price: 249,
+      mrp: 399,
       category: 'Flower Pots',
       badge: 'Bestseller',
       rating: '4.9',
       reviews: 142,
       description: 'Hand-crocheted sunflower in a woven ruffled yarn pot. Ideal for study desks, bedside tables, and car dashboards — stays vibrant forever without watering.'
     },
-
-    // ==================== 2. BOUQUETS (Demo Curated Items) ====================
     {
-      id: 'demo-single-rose-bouquet',
-      title: 'Single Crimson Rose Crochet Bouquet (Demo)',
-      price: 299,
+      id: 'potted-tulip',
+      customImages: buildSingleImage('assets/Potted_Tulip/01_front.jpg', 'Front View'),
+      title: 'Potted Crimson Tulip Crochet Planter',
+      price: 249,
       mrp: 399,
+      category: 'Flower Pots',
+      badge: 'New Arrival',
+      rating: '4.9',
+      reviews: 68,
+      description: 'Single velvet-crimson Dutch crochet tulip with lush green leaf set inside a hand-knitted textured beige planter pot.'
+    },
+    {
+      id: 'potted-three-flowers',
+      customImages: buildSingleImage('assets/Potted_Three_Flowers/01_front.jpg', 'Front View'),
+      title: 'Trio Daisy & Bluebell Crochet Pot',
+      price: 289,
+      mrp: 449,
+      category: 'Flower Pots',
+      badge: '3-Bloom Pot',
+      rating: '5.0',
+      reviews: 91,
+      description: 'Signature three-flower table planter featuring one cornflower-blue bloom and two cream-and-blue crochet daisies with twin green leaves.'
+    },
+    {
+      id: 'potted-rose',
+      customImages: buildSingleImage('assets/Potted_Rose/01_front.webp', 'Front View'),
+      title: 'Potted Velvet Rose Crochet Planter',
+      price: 249,
+      mrp: 399,
+      category: 'Flower Pots',
+      badge: 'Romantic Pick',
+      rating: '4.9',
+      reviews: 84,
+      description: 'Everlasting layered red crochet rose blooming from a cozy knitted earth-tone pot — never wilts on study desks or gift shelves.'
+    },
+
+    // ==================== 2. BOUQUETS ====================
+    {
+      id: 'bouquet-picnic-rose',
+      customImages: buildSingleImage('assets/Bouquet_Picnic_Rose/01_front.jpg', 'Front View'),
+      title: 'Pastel Picnic Rose & Lace Crochet Bouquet',
+      price: 899,
+      mrp: 1399,
       category: 'Bouquets',
-      badge: 'Demo Item',
+      badge: 'Hand-Wrapped',
+      rating: '4.9',
+      reviews: 57,
+      description: 'Romantic blush-pink and ivory crochet roses arranged with daisies, sage eucalyptus leaves, lace trim, and artisanal parchment wrap.'
+    },
+    {
+      id: 'bouquet-lavender-garden',
+      customImages: buildSingleImage('assets/Bouquet_Lavender_Garden/01_front.jpg', 'Front View'),
+      title: 'Lavender Meadow & Cosmos Crochet Bouquet',
+      price: 999,
+      mrp: 1499,
+      category: 'Bouquets',
+      badge: 'Luxe Gift',
+      rating: '5.0',
+      reviews: 73,
+      description: 'Abundant purple and lilac crochet bouquet with calla lily, white cosmos, lavender stalks, and pastel satin ribbon wrap.'
+    },
+    {
+      id: 'bouquet-five-sunflowers',
+      customImages: buildSingleImage('assets/Bouquet_Five_Sunflowers/01_front.jpg', 'Front View'),
+      title: 'Five Sunflowers & Lilac Ribbon Crochet Bouquet',
+      price: 1099,
+      mrp: 1649,
+      category: 'Bouquets',
+      badge: 'Bestseller',
+      rating: '5.0',
+      reviews: 89,
+      description: 'Five radiant hand-crocheted golden sunflowers nestled with lush green leaves in lavender designer paper and satin bow.'
+    },
+    {
+      id: 'bouquet-royal-navy',
+      customImages: buildSingleImage('assets/Bouquet_Royal_Navy/01_front.jpg', 'Front View'),
+      title: 'Royal Navy Lily & Ivory Rose Crochet Bouquet',
+      price: 1129,
+      mrp: 1699,
+      category: 'Bouquets',
+      badge: 'Signature Edition',
       rating: '4.9',
       reviews: 64,
-      demoImages: [
-        'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80'
-      ],
-      description: 'Demo item: Handcrafted single red crochet rose wrapped in kraft parchment with satin ribbon.'
-    },
-    {
-      id: 'demo-double-sunflower-bouquet',
-      title: 'Double Sunflower & Forget-Me-Not Bouquet (Demo)',
-      price: 699,
-      mrp: 899,
-      category: 'Bouquets',
-      badge: 'Demo Item',
-      rating: '4.9',
-      reviews: 52,
-      demoImages: [
-        'assets/Potted_Sunflower/06_lifestyle.png',
-        'assets/Potted_Sunflower/01_front.png'
-      ],
-      description: 'Demo item: Twin radiant crochet sunflowers paired with dainty white accent buds and ribbon wrap.'
-    },
-    {
-      id: 'demo-pastel-tulip-bouquet',
-      title: 'Pastel Tulip Crochet Bouquet - Set of 3 (Demo)',
-      price: 599,
-      mrp: 799,
-      category: 'Bouquets',
-      badge: 'Demo Item',
-      rating: '4.8',
-      reviews: 41,
-      demoImages: [
-        'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80'
-      ],
-      description: 'Demo item: Trio of blush pink, lavender, and cream Dutch-style crochet tulips.'
-    },
-    {
-      id: 'demo-jumbo-luxe-bouquet',
-      title: 'Jumbo Sunshine & Rose Luxe Bouquet (Demo)',
-      price: 1299,
-      mrp: 1799,
-      category: 'Bouquets',
-      badge: 'Demo Item',
-      rating: '5.0',
-      reviews: 38,
-      demoImages: [
-        'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80'
-      ],
-      description: 'Demo item: Grand anniversary gift bouquet featuring multi-stem everlasting crochet blooms.'
-    },
-    {
-      id: 'demo-lavender-daisy-bouquet',
-      title: 'Lavender & Daisy Keepsake Bouquet (Demo)',
-      price: 449,
-      mrp: 599,
-      category: 'Bouquets',
-      badge: 'Demo Item',
-      rating: '4.8',
-      reviews: 29,
-      demoImages: [
-        'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80',
-        'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80'
-      ],
-      description: 'Demo item: Soft lavender stalks paired with smiling crochet daisies for birthdays and farewells.'
+      description: 'Striking midnight-navy lily, deep blue tulips, and creamy white crochet roses wrapped in gold-trimmed white parchment with satin ribbon.'
     },
 
-    // ==================== 3. KEYCHAINS (Deduplicated with Color Pickers!) ====================
+    // ==================== 3. KEYCHAINS (Small ₹149 / Big ₹189, Deduplicated with Color Pickers!) ====================
     {
       id: 'smiley-star-keychain',
       folder: 'Pink_Smiley_Star',
       title: 'Smiley Star Crochet Keychain',
-      price: 219,
-      mrp: 319,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: '5 Colors',
       rating: '4.9',
@@ -148,8 +153,8 @@
       id: 'frosted-donut-keychain',
       folder: 'Pink_Donut',
       title: 'Frosted Donut Crochet Keychain',
-      price: 249,
-      mrp: 349,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: '3 Flavors',
       rating: '4.8',
@@ -165,8 +170,8 @@
       id: 'smiling-corn-keychain',
       folder: 'Orange_Corn',
       title: 'Smiling Corn Crochet Keychain',
-      price: 269,
-      mrp: 379,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: '2 Colors',
       rating: '4.9',
@@ -181,8 +186,8 @@
       id: 'soccer-football-keychain',
       folder: 'Football',
       title: 'Soccer Football Crochet Keychain',
-      price: 249,
-      mrp: 349,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: '2 Styles',
       rating: '4.9',
@@ -197,8 +202,8 @@
       id: 'yellow-smiley-flower',
       folder: 'Yellow_Smiley_Flower',
       title: 'Sunshine Smiley Flower Keychain',
-      price: 249,
-      mrp: 349,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Bestseller',
       rating: '4.9',
@@ -209,10 +214,10 @@
       id: 'avocado-2',
       folder: 'Avocado 2',
       title: 'Happy Smiling Avocado Crochet Keychain',
-      price: 299,
-      mrp: 449,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Bestseller',
+      badge: 'Big Plush',
       rating: '4.9',
       reviews: 148,
       description: 'Plush olive-green and cream crochet avocado complete with raised brown pit and cheerful smile.'
@@ -221,8 +226,8 @@
       id: 'cherries',
       folder: 'Cherries',
       title: 'Pearl-Strapped Crimson Cherries Keychain',
-      price: 329,
-      mrp: 479,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
       badge: 'Aesthetic Pick',
       rating: '5.0',
@@ -233,8 +238,8 @@
       id: 'eyeball',
       folder: 'Eyeball',
       title: 'Nazar Battu - Evil Eye Protection Keychain',
-      price: 249,
-      mrp: 349,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Bestseller',
       rating: '4.9',
@@ -245,10 +250,10 @@
       id: 'white-heart-character',
       folder: 'White_Heart_Character',
       title: 'Floppy-Ear Bunny with Pink Heart Keychain',
-      price: 399,
-      mrp: 549,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Gift Choice',
+      badge: 'Big Plush',
       rating: '4.9',
       reviews: 127,
       description: 'Soft ivory crochet bunny holding a hand-stitched blush pink heart — a sweet keepsake for birthdays and anniversaries.'
@@ -257,10 +262,10 @@
       id: 'panda-full-body',
       folder: 'Panda_Full_Body',
       title: 'Full-Body Crochet Panda Keychain',
-      price: 349,
-      mrp: 499,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Bestseller',
+      badge: 'Big Plush',
       rating: '4.9',
       reviews: 164,
       description: 'Hand-knitted black-and-white full-body panda amigurumi charm with secure metal clasp.'
@@ -269,8 +274,8 @@
       id: 'panda-face',
       folder: 'Panda_Face',
       title: 'Cute Crochet Panda Face Keychain',
-      price: 249,
-      mrp: 349,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.8',
@@ -281,10 +286,10 @@
       id: 'chick-with-flower',
       folder: 'Chick_With_Flower',
       title: 'Little Chick Holding Pink Flower Keychain',
-      price: 349,
-      mrp: 499,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Handcrafted',
+      badge: 'Big Plush',
       rating: '5.0',
       reviews: 94,
       description: 'Adorable plump cream crochet chick cradling a handmade pink bloom with delicate green stem detail.'
@@ -293,8 +298,8 @@
       id: 'doraemon',
       folder: 'Doraemon',
       title: 'Blue Robot Cat Crochet Keychain',
-      price: 299,
-      mrp: 449,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
       badge: 'Trending',
       rating: '4.9',
@@ -305,10 +310,10 @@
       id: 'red-blue-character',
       folder: 'Red_Blue_Character',
       title: 'Web-Hero Full Plush Crochet Keychain',
-      price: 399,
-      mrp: 599,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Limited Batch',
+      badge: 'Big Plush',
       rating: '4.9',
       reviews: 112,
       description: 'Miniature full-body red and blue hero amigurumi with stitched web lines and hanging yarn loop.'
@@ -317,8 +322,8 @@
       id: 'red-mask',
       folder: 'Red_Mask',
       title: 'Crimson Web-Mask Crochet Keychain',
-      price: 279,
-      mrp: 399,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.8',
@@ -329,10 +334,10 @@
       id: 'penguin',
       folder: 'Penguin',
       title: 'Chubby Crochet Penguin Keychain',
-      price: 299,
-      mrp: 429,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Handcrafted',
+      badge: 'Big Plush',
       rating: '4.9',
       reviews: 69,
       description: 'Cozy hand-crocheted baby penguin with tiny flippers and soft rounded belly.'
@@ -341,8 +346,8 @@
       id: 'mouse',
       folder: 'Mouse',
       title: 'Cream Mouse with Blush Ears Keychain',
-      price: 269,
-      mrp: 379,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.8',
@@ -353,10 +358,10 @@
       id: 'octopus',
       folder: 'Octopus',
       title: 'Sunshine Yellow Crochet Octopus Keychain',
-      price: 299,
-      mrp: 449,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Popular',
+      badge: 'Big Plush',
       rating: '4.9',
       reviews: 103,
       description: 'Curly-tentacled pastel yellow baby octopus amigurumi with rosy embroidered cheeks.'
@@ -365,10 +370,10 @@
       id: 'turtle',
       folder: 'Turtle',
       title: 'Little Sea Turtle Crochet Keychain',
-      price: 299,
-      mrp: 429,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Handcrafted',
+      badge: 'Big Plush',
       rating: '4.9',
       reviews: 81,
       description: 'Charming textured-shell crochet turtle designed to clip onto totes, diaries, and car keys.'
@@ -377,8 +382,8 @@
       id: 'strawberry',
       folder: 'Strawberry',
       title: 'Juicy Crochet Strawberry Keychain',
-      price: 229,
-      mrp: 329,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.8',
@@ -389,8 +394,8 @@
       id: 'pineapple',
       folder: 'Pineapple',
       title: 'Golden Textured Pineapple Keychain',
-      price: 279,
-      mrp: 399,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.9',
@@ -401,10 +406,10 @@
       id: 'cupcake',
       folder: 'Cupcake',
       title: 'Berry Frosting Crochet Cupcake Keychain',
-      price: 299,
-      mrp: 429,
+      price: 189,
+      mrp: 299,
       category: 'Keychains',
-      badge: 'Sweet Gift',
+      badge: 'Big Plush',
       rating: '4.9',
       reviews: 78,
       description: 'Powder-blue crochet cup topped with whipped white ruffle frosting and bright magenta berry rosettes.'
@@ -413,8 +418,8 @@
       id: 'crescent-moon',
       folder: 'Crescent_Moon',
       title: 'Sleepy Crescent Moon Crochet Keychain',
-      price: 249,
-      mrp: 349,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Minimalist',
       rating: '4.9',
@@ -425,8 +430,8 @@
       id: 'sun-face',
       folder: 'Sun_Face',
       title: 'Radiant Smiling Sun Crochet Keychain',
-      price: 249,
-      mrp: 349,
+      price: 149,
+      mrp: 249,
       category: 'Keychains',
       badge: 'Handcrafted',
       rating: '4.9',
@@ -448,8 +453,8 @@
       images = variants[0].images;
     } else if (item.folder) {
       images = buildFolderImages(item.folder);
-    } else if (item.demoImages) {
-      images = buildDemoImages(item.demoImages);
+    } else if (item.customImages) {
+      images = item.customImages;
     }
 
     return {
@@ -462,14 +467,29 @@
 
   const CATEGORY_ORDER = ['Flower Pots', 'Bouquets', 'Keychains'];
 
+  function loadStoredWishlist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('maakikala_wishlist') || '[]');
+      return new Set(Array.isArray(saved) ? saved : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveStoredWishlist() {
+    try {
+      localStorage.setItem('maakikala_wishlist', JSON.stringify(Array.from(StoreState.wishlist)));
+    } catch (e) {}
+  }
+
   // Store State
   const StoreState = {
     cart: [
       {
         id: 'potted-sunflower',
         title: 'Maa Ki Dua - Potted Crochet Sunflower',
-        price: 499,
-        mrp: 699,
+        price: 249,
+        mrp: 399,
         quantity: 1,
         image: 'assets/Potted_Sunflower/01_front.png',
         category: 'Flower Pots',
@@ -481,7 +501,7 @@
     activeCategory: 'All',
     activeSort: 'featured',
     activeQuery: '',
-    wishlist: new Set(),
+    wishlist: loadStoredWishlist(),
     activePdpProduct: null,
     pdpQty: 1,
     tiers: { tier1: 499, tier2: 999, tier3: 1499 }
@@ -538,6 +558,7 @@
     const selectedIdx = StoreState.selectedVariantByProduct[p.id] || 0;
     const activeImg = getActiveImage(p);
     const selectedVar = getSelectedVariant(p);
+    const isLiked = StoreState.wishlist.has(p.id);
 
     let colorPickerHtml = '';
     if (p.variants && p.variants.length) {
@@ -598,6 +619,15 @@
             <button type="button" class="btn-card-cart" onclick="window.addToCartById('${p.id}')">Add to Cart</button>
             <button type="button" class="btn-card-buy" onclick="window.buyNowById('${p.id}')">Buy Now</button>
           </div>
+          <button type="button"
+                  class="btn-card-wishlist ${isLiked ? 'liked' : ''}"
+                  data-wishlist-id="${p.id}"
+                  onclick="event.stopPropagation(); window.toggleWishlist('${p.id}');">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span>${isLiked ? 'Added to Wishlist' : 'Add to Wishlist'}</span>
+          </button>
         </div>
       </div>
     `;
@@ -954,18 +984,47 @@
     showCheckoutModal(product.price, summaryLabel);
   };
 
+  function showStoreToast(msg) {
+    if (!document || !document.body) return;
+    const prev = document.getElementById('StoreToastBanner');
+    if (prev) prev.remove();
+    const toast = document.createElement('div');
+    toast.id = 'StoreToastBanner';
+    toast.className = 'store-toast';
+    toast.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span>${msg}</span>
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      if (toast && toast.remove) toast.remove();
+    }, 2000);
+  }
+
   window.toggleWishlist = function (productId) {
     if (StoreState.wishlist.has(productId)) {
       StoreState.wishlist.delete(productId);
+      showStoreToast('Removed from Wishlist');
     } else {
       StoreState.wishlist.add(productId);
+      showStoreToast('Added to Wishlist');
     }
+    saveStoredWishlist();
     wishlistBadgeEls.forEach(b => { b.textContent = StoreState.wishlist.size; });
-    const btn = document.getElementById('PdpWishlistBtn');
-    if (btn) {
-      const liked = StoreState.wishlist.has(productId);
-      btn.classList.toggle('liked', liked);
-      const svg = btn.querySelector('svg');
+
+    const liked = StoreState.wishlist.has(productId);
+    document.querySelectorAll(`[data-wishlist-id="${productId}"]`).forEach(cardBtn => {
+      cardBtn.classList.toggle('liked', liked);
+      const svg = cardBtn.querySelector('svg');
+      if (svg) svg.setAttribute('fill', liked ? 'currentColor' : 'none');
+      const label = cardBtn.querySelector('span');
+      if (label) label.textContent = liked ? 'Added to Wishlist' : 'Add to Wishlist';
+    });
+
+    const pdpBtn = document.getElementById('PdpWishlistBtn');
+    if (pdpBtn && StoreState.activePdpProduct && StoreState.activePdpProduct.id === productId) {
+      pdpBtn.classList.toggle('liked', liked);
+      const svg = pdpBtn.querySelector('svg');
       if (svg) svg.setAttribute('fill', liked ? 'currentColor' : 'none');
     }
   };
@@ -1127,7 +1186,8 @@
         category: product.category || 'Handmade Crochet'
       });
     }
-    openCart();
+    renderCart();
+    showStoreToast(`Added "${product.title}" to cart`);
   };
 
   window.addToCartById = function (productId) {
@@ -1506,6 +1566,17 @@
   window.MaaKiKalaCatalog = CrochetCatalog;
 
   function initStore() {
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      const catParam = params.get('category');
+      if (catParam && (catParam === 'All' || CATEGORY_ORDER.includes(catParam))) {
+        StoreState.activeCategory = catParam;
+        filterBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-category') === catParam);
+        });
+      }
+    } catch (e) {}
+    wishlistBadgeEls.forEach(b => { b.textContent = StoreState.wishlist.size; });
     renderCatalogGrid();
     renderCart();
     registerWebMcpTools();
