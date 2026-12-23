@@ -21,6 +21,10 @@
       "destination": "/api/index"
     },
     {
+      "source": "/index.md",
+      "destination": "/api/index?format=md"
+    },
+    {
       "source": "/mcp",
       "destination": "/api/mcp"
     }

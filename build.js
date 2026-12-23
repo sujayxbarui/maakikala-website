@@ -13,8 +13,7 @@ const FILES_TO_COPY = [
   'privacy.html',
   'robots.txt',
   'sitemap.xml',
-  'llms.txt',
-  'index.md'
+  'llms.txt'
 ];
 
 const DIRS_TO_COPY = [
