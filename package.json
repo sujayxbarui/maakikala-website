@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "dev": "node server.js",
-    "build": "echo \"Maa Ki Kala static build ready\"",
+    "build": "node build.js",
     "start": "node server.js",
     "preview": "node server.js"
   },
