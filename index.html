@@ -103,15 +103,21 @@
     </script>
 
     <link rel="stylesheet" href="assets/theme.css?v=thread1">
-    <link rel="stylesheet" href="assets/atelier/store.css?v=care1">
-    <link rel="preload" href="assets/atelier/Potted_Sunflower.webp" as="image">
+    <link rel="stylesheet" href="assets/atelier/store.css?v=speed1">
+    <link rel="preload" href="assets/atelier/Potted_Sunflower.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="assets/atelier/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/atelier/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script defer src="assets/theme.js?v=speed1"></script>
+    <script defer src="assets/atelier/store.js?v=speed1"></script>
+    <link rel="preload" href="assets/atelier/Pink_Smiley_Star.webp" as="image">
+    <link rel="preload" href="assets/atelier/Strawberry.webp" as="image">
   </head>
   <body id="home">
 
     <header class="site-header">
       <button class="menu" aria-expanded="false" aria-label="Menu" aria-controls="links">☰</button>
       <a href="#home" class="brand-logo-wrap" aria-label="Maa Ki Kala Home">
-            <img src="assets/logo_gold.png" alt="MAA KI KALA - Mother's Art" class="brand-logo-img">
+            <img src="assets/previews/gold.webp" alt="MAA KI KALA - Mother's Art" class="brand-logo-img">
           </a>
 
 
@@ -240,7 +246,7 @@
           <div class="bundle-grid">
             <div class="bundle-items-row">
               <div class="bundle-item-card">
-                <img src="assets/Potted_Sunflower/01_front.png" alt="Potted Crochet Sunflower">
+                <img loading="lazy" decoding="async" src="assets/previews/Potted_Sunflower-01.webp" alt="Potted Crochet Sunflower">
                 <div class="bundle-item-info-wrap">
                   <div class="bundle-item-title">Potted Sunflower</div>
                   <div class="bundle-item-price">₹249</div>
@@ -253,7 +259,7 @@
               <div class="bundle-plus">+</div>
 
               <div class="bundle-item-card">
-                <img src="assets/Avocado%202/01_front.png" alt="Smiling Avocado Keychain">
+                <img loading="lazy" decoding="async" src="assets/previews/Avocado%202-01.webp" alt="Smiling Avocado Keychain">
                 <div class="bundle-item-info-wrap">
                   <div class="bundle-item-title">Avocado Keychain</div>
                   <div class="bundle-item-price">₹189</div>
@@ -266,7 +272,7 @@
               <div class="bundle-plus">+</div>
 
               <div class="bundle-item-card">
-                <img src="assets/Yellow_Smiley_Flower/01_front.png" alt="Smiley Flower Keychain">
+                <img loading="lazy" decoding="async" src="assets/previews/Yellow_Smiley_Flower-01.webp" alt="Smiley Flower Keychain">
                 <div class="bundle-item-info-wrap">
                   <div class="bundle-item-title">Smiley Flower</div>
                   <div class="bundle-item-price">₹149</div>
@@ -380,7 +386,7 @@
       <div class="container">
         <div class="story-grid">
           <div class="story-img-collage">
-            <img src="assets/Potted_Sunflower/05_stitch_detail.png" alt="Detail of the hand-crocheted sunflower" class="story-main-img" loading="lazy">
+            <img src="assets/previews/story.webp" alt="Detail of the hand-crocheted sunflower" class="story-main-img" loading="lazy">
           </div>
           <div class="story-text-content">
             <span class="section-tagline">OUR STORY</span>
@@ -571,7 +577,7 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <img src="assets/logo_gold.png" alt="MAA KI KALA" style="height: 48px; width: auto; margin-bottom: 12px;">
+            <img src="assets/previews/gold.webp" alt="MAA KI KALA" style="height: 48px; width: auto; margin-bottom: 12px;">
             <p>
               Handcrafted by Indian mothers, cherished forever. Replacing perishable gifting with everlasting crochet creations that support home-based women artisans.
             </p>
@@ -720,7 +726,5 @@
       </div>
     </div>
 
-    <script src="assets/theme.js?v=thread1"></script>
-    <script src="assets/atelier/store.js?v=care1"></script>
   </body>
 </html>

@@ -140,6 +140,16 @@ em{color:#99542e}
 @media(max-height:700px) and (min-width:701px){
 .art{bottom:34%}.caption{top:66%}.ctas{margin-top:10px}.scrollHint,.pager{bottom:2svh}
 }
+@media(max-width:700px){
+  .site-header,.ctas{animation:appear .28s both}
+  #titles div{animation-duration:.55s}
+  #draw{animation-duration:.86s}
+  .piece:first-child img,.piece:nth-child(2) img,.piece:nth-child(3) img{
+    animation-duration:.6s;
+    animation-delay:.04s;
+    filter:drop-shadow(4px 10px 8px #6e361938);
+  }
+}
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .rail{overflow:auto}

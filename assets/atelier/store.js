@@ -36,10 +36,10 @@
   ]
   one('#pieces').innerHTML = pieces.map(([file,id,scene],i)=>`
     <button class="piece ${scene===3?'charm':''}" aria-label="View ${file.replaceAll('_',' ')}" data-item="${id}">
-      <img src="assets/atelier/${file}.webp" alt="" draggable="false" fetchpriority="${i===0?'high':scene?'low':'auto'}">
+      <img ${scene ? 'data-src' : 'src'}="assets/atelier/${file}.webp" decoding="async" alt="" draggable="false" fetchpriority="${i===0?'high':scene?'low':'auto'}">
     </button>`).join('')
   stage.insertAdjacentHTML('beforeend',`<div class="overview"><h2>Shop by <em>collection</em></h2>
-    <div class="rail">${collections.map((c,i)=>`<article style="background:${colors[i+4]}"><img src="assets/atelier/${art[i]}.webp" alt="" fetchpriority="low"><h3>${c}</h3>${shop(c,'Shop now')}</article>`).join('')}</div>
+    <div class="rail">${collections.map((c,i)=>`<article style="background:${colors[i+4]}"><img data-src="assets/atelier/${art[i]}.webp" decoding="async" alt="" fetchpriority="low"><h3>${c}</h3>${shop(c,'Shop now')}</article>`).join('')}</div>
     <div class="dots">${collections.map((c,i)=>`<button aria-label="${c}" data-slide="${i}"></button>`).join('')}</div></div>`)
   const titles=many('#titles div'), captions=many('.caption'), objects=many('.piece')
   const rail=one('.rail'), overview=one('.overview'), dots=many('.dots button')
@@ -47,13 +47,28 @@
   const clamp=x=>Math.max(0,Math.min(1,x))
   const ease=x=>x*x*(3-2*x)
   const blend=(a,b,t)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t)).join(',')+')'
-  // Locate each turn of the yarn in path-length units, including its loops.
-  const strand=one('#strand'), length=strand.getTotalLength()
-  const ends=[1,2,3,4].map(i=>{
-    let u=0
-    while(u<1 && strand.getPointAtLength(u*length).x<i*1440+8)u+=.001
-    return u
-  }).concat(1,1)
+  // Fractions along the fixed #strand path at the four 1440-unit scene
+  // boundaries. The SVG viewBox scales with the screen, these never change.
+  const ends=[.227,.462,.715,.86,1,1]
+
+  // Load the next scene as scrolling begins, including on reverse navigation.
+  const pending=[[],[],[],[],many('.rail img')]
+  objects.forEach((button,i)=>{
+    const scene=pieces[i][2]
+    if(scene)pending[scene].push(button.firstElementChild)
+  })
+  function prepare(scene){
+    const images=pending[scene]
+    if(!images?.length)return
+    for(const img of images){
+      if(scene===3)img.addEventListener('load',schedule,{once:true})
+      img.src=img.dataset.src
+    }
+    images.length=0
+  }
+  function schedule(){
+    if(!scheduled){scheduled=true;requestAnimationFrame(render)}
+  }
   let viewport, current=0, slide=0, distance, start, travel, scheduled=false
   function measure(){
     viewport=innerWidth+"x"+innerHeight
@@ -70,6 +85,12 @@
   function render(){
     scheduled=false
     const p=clamp((scrollY-start)/distance)*5
+    if(p>0 && scrollY<=distance+innerHeight){
+      const near=Math.min(4,Math.floor(p))
+      prepare(near)
+      prepare(near+1)
+      if(near && p-near<.25)prepare(near-1)
+    }
     const base=Math.floor(p)
     const f=ease(clamp((p-base-.24)/.76))
     const t=reduced.matches?Math.round(base+f):base+f
@@ -129,6 +150,7 @@
     }
   }
   function go(scene){
+    prepare(Math.trunc(scene))
     if(scene>=5) return one('#featured-products').scrollIntoView({behavior:'instant'})
     scrollTo({top:start+distance*Math.max(0,scene)/5,behavior:reduced.matches?'instant':'smooth'})
   }
@@ -241,7 +263,7 @@
       nav.style.backgroundColor='#fff9f2'
       return
     }
-    if(!scheduled){scheduled=true;requestAnimationFrame(render)}
+    schedule()
   },{passive:true})
   window.addEventListener('resize',measure)
   window.addEventListener('load',measure)

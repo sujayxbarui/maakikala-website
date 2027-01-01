@@ -24,6 +24,21 @@
     }));
   }
 
+  // Keep the original gallery URLs for the large view. Lists and thumbnails
+  // use smaller copies, with a fallback for any products added later.
+  function preview(src) {
+    return src.replace(/^assets\/([^/]+)\/(0[1-6])_[^/]+\.(?:jpg|png|webp)$/i, 'assets/previews/$1-$2.webp');
+  }
+
+  document.addEventListener('error', event => {
+    const image = event.target;
+    if (image instanceof HTMLImageElement && image.dataset.original) {
+      const original = image.dataset.original;
+      delete image.dataset.original;
+      image.src = original;
+    }
+  }, true);
+
   function buildSingleImage(src, label) {
     return [{ src: src, label: label || 'Front View' }];
   }
@@ -593,8 +608,8 @@
           <div class="product-badges">
             <span class="badge-discount">-${discountPct}%</span>
           </div>
-          <img id="CardImg_${p.id}" src="${activeImg}" alt="${p.title}" class="product-img" loading="lazy">
-          ${getActiveImages(p)[1] ? `<img class="second" loading="lazy" src="${getActiveImages(p)[1].src}" alt="">` : ''}
+          <img id="CardImg_${p.id}" src="${preview(activeImg)}" data-original="${activeImg}" decoding="async" alt="${p.title}" class="product-img" loading="lazy">
+          ${matchMedia('(hover:hover)').matches && getActiveImages(p)[1] ? `<img class="second" loading="lazy" src="${preview(getActiveImages(p)[1].src)}" data-original="${getActiveImages(p)[1].src}" decoding="async" fetchpriority="low" alt="">` : ''}
           <span class="product-quick-view-pill">Quick view</span>
         </button>
         <div class="product-info">
@@ -651,9 +666,13 @@
 
     const imgEl = document.getElementById(`CardImg_${productId}`);
     if (imgEl) {
-      imgEl.src = chosen.image;
+      imgEl.dataset.original = chosen.image;
+      imgEl.src = preview(chosen.image);
       const second = imgEl.parentElement.querySelector('.second');
-      if (second) second.src = chosen.images[1].src;
+      if (second) {
+        second.dataset.original = chosen.images[1].src;
+        second.src = preview(chosen.images[1].src);
+      }
     }
 
     const labelEl = document.getElementById(`CardColorName_${productId}`);
@@ -769,7 +788,7 @@
               onmouseenter="window.selectPdpImage(${idx})"
               title="${imgObj.label}"
               data-thumb-idx="${idx}">
-        <img src="${imgObj.src}" alt="${product.title} - ${imgObj.label}">
+        <img src="${preview(imgObj.src)}" data-original="${imgObj.src}" decoding="async" fetchpriority="low" alt="${product.title} - ${imgObj.label}">
       </button>
     `).join('');
 
@@ -925,7 +944,7 @@
                 onmouseenter="window.selectPdpImage(${idx})"
                 title="${imgObj.label}"
                 data-thumb-idx="${idx}">
-          <img src="${imgObj.src}" alt="${product.title} - ${imgObj.label}">
+          <img src="${preview(imgObj.src)}" data-original="${imgObj.src}" decoding="async" fetchpriority="low" alt="${product.title} - ${imgObj.label}">
         </button>
       `).join('');
     }
@@ -1059,7 +1078,7 @@
       if (searchInput) searchInput.value = 'Wish List (' + items.length + ')';
       searchResultsContainer.innerHTML = items.map(p => `
         <div class="search-result-row" onclick="window.closeSearchModal(); window.openProductModal('${p.id}');">
-          <img src="${getActiveImage(p)}" alt="${p.title}" class="search-result-img">
+          <img src="${preview(getActiveImage(p))}" data-original="${getActiveImage(p)}" loading="lazy" alt="${p.title}" class="search-result-img">
           <div class="search-result-info">
             <div class="search-result-title">${p.title}</div>
             <div style="font-size: 0.75rem; color: var(--color-text-muted);">${p.category}</div>
@@ -1178,7 +1197,7 @@
 
     cartItemsContainer.innerHTML = StoreState.cart.map((item, index) => `
       <div class="cart-item-row" data-item-id="${item.id}">
-        <img src="${item.image}" alt="${item.title}" class="cart-item-img">
+        <img ${cartDrawer?.classList.contains('active') ? `src="${preview(item.image)}" data-original="${item.image}"` : ''} alt="${item.title}" class="cart-item-img">
         <div class="cart-item-details">
           <div class="cart-item-name">${item.title}</div>
           <div class="cart-item-price">₹${item.price} <span style="font-size:0.75rem; color:var(--color-text-light); text-decoration:line-through; font-weight:400;">₹${item.mrp}</span></div>
@@ -1197,7 +1216,7 @@
   }
 
   window.addToCart = function (product) {
-    window.flyToBag?.(product.image);
+    window.flyToBag?.(preview(product.image));
     const qtyToAdd = product.quantity || 1;
     const existing = StoreState.cart.find(i => i.id === product.id);
     if (existing) {
@@ -1279,7 +1298,7 @@
 
     searchResultsContainer.innerHTML = matched.map(p => `
       <div class="search-result-row" onclick="window.closeSearchModal(); window.openProductModal('${p.id}');">
-        <img src="${getActiveImage(p)}" alt="${p.title}" class="search-result-img">
+        <img src="${preview(getActiveImage(p))}" data-original="${getActiveImage(p)}" loading="lazy" alt="${p.title}" class="search-result-img">
         <div class="search-result-info">
           <div class="search-result-title">${p.title}</div>
           <div style="font-size: 0.75rem; color: var(--color-text-muted);">${p.category}${p.variants ? ` • ${p.variants.length} colors` : ''}</div>
