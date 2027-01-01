@@ -465,6 +465,12 @@
     };
   });
 
+  const groups = {
+    'Smiley Stars': ['smiley-star-keychain'],
+    'Animal Charms': ['panda-face','panda-full-body','penguin','white-heart-character','mouse','turtle','chick-with-flower','octopus'],
+    'Sweet Treats': ['frosted-donut-keychain','cupcake','cherries','strawberry','pineapple'],
+    'Nazar & Luck': ['eyeball']
+  };
   const CATEGORY_ORDER = ['Flower Pots', 'Bouquets', 'Keychains'];
 
   function loadStoredWishlist() {
@@ -582,14 +588,15 @@
     }
 
     return `
-      <div class="product-card" data-product-id="${p.id}">
-        <div class="product-media-wrap" onclick="window.openProductModal('${p.id}')">
+      <div class="product-card" data-kind="${p.category}" data-product-id="${p.id}">
+        <button type="button" class="product-media-wrap" onclick="window.openProductModal('${p.id}')">
           <div class="product-badges">
             <span class="badge-discount">-${discountPct}%</span>
           </div>
           <img id="CardImg_${p.id}" src="${activeImg}" alt="${p.title}" class="product-img" loading="lazy">
-          <span class="product-quick-view-pill">View Gallery</span>
-        </div>
+          ${getActiveImages(p)[1] ? `<img class="second" loading="lazy" src="${getActiveImages(p)[1].src}" alt="">` : ''}
+          <span class="product-quick-view-pill">Quick view</span>
+        </button>
         <div class="product-info">
           <div class="product-meta-row">
             <span class="product-category-tag">${p.category}</span>
@@ -615,9 +622,10 @@
             </svg>
             <span>3–4 Days • COD Available</span>
           </div>
+          <div class="stepper"><button aria-label="Decrease quantity" onclick="this.nextElementSibling.stepDown()">−</button><input type="number" aria-label="Quantity" min="1" max="99" value="1" readonly><button aria-label="Increase quantity" onclick="this.previousElementSibling.stepUp()">+</button></div>
           <div class="card-actions-row">
-            <button type="button" class="btn-card-cart" onclick="window.addToCartById('${p.id}')">Add to Cart</button>
-            <button type="button" class="btn-card-buy" onclick="window.buyNowById('${p.id}')">Buy Now</button>
+            <button type="button" class="btn-card-cart" onclick="window.addToCartById('${p.id}', +this.closest('.product-card').querySelector('input').value)">Add to Cart</button>
+            <button type="button" class="btn-card-buy" onclick="window.buyNowById('${p.id}', +this.closest('.product-card').querySelector('input').value)">Buy Now</button>
           </div>
           <button type="button"
                   class="btn-card-wishlist ${isLiked ? 'liked' : ''}"
@@ -642,7 +650,11 @@
     const chosen = product.variants[variantIdx];
 
     const imgEl = document.getElementById(`CardImg_${productId}`);
-    if (imgEl) imgEl.src = chosen.image;
+    if (imgEl) {
+      imgEl.src = chosen.image;
+      const second = imgEl.parentElement.querySelector('.second');
+      if (second) second.src = chosen.images[1].src;
+    }
 
     const labelEl = document.getElementById(`CardColorName_${productId}`);
     if (labelEl) labelEl.textContent = chosen.name;
@@ -661,7 +673,7 @@
 
     const cleanQuery = (StoreState.activeQuery || '').toLowerCase().trim();
     let items = CrochetCatalog.filter(p => {
-      const matchesCat = StoreState.activeCategory === 'All' || p.category === StoreState.activeCategory;
+      const matchesCat = StoreState.activeCategory === 'All' || p.category === StoreState.activeCategory || groups[StoreState.activeCategory]?.includes(p.id);
       const matchesQuery = !cleanQuery ||
         p.title.toLowerCase().includes(cleanQuery) ||
         p.category.toLowerCase().includes(cleanQuery) ||
@@ -883,6 +895,7 @@
       </div>
     `;
 
+    pdpModal.querySelector('.pdp-modal-container').scrollTop = 0;
     pdpModal.classList.add('active');
     document.body.style.overflow = 'hidden';
   };
@@ -934,7 +947,12 @@
 
     const mainImg = document.getElementById('PdpMainImage');
     const caption = document.getElementById('PdpViewCaption');
-    if (mainImg) mainImg.src = imgs[idx].src;
+    if (mainImg && mainImg.getAttribute('src') !== imgs[idx].src) {
+      mainImg.src = imgs[idx].src;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        mainImg.animate([{ opacity: 0.5, transform: 'translateX(8px)' }, { opacity: 1, transform: 'none' }], 210);
+      }
+    }
     if (caption) caption.textContent = imgs[idx].label;
 
     document.querySelectorAll('.pdp-thumb-btn').forEach(btn => {
@@ -976,12 +994,12 @@
     showCheckoutModal(total, summaryLabel);
   };
 
-  window.buyNowById = function (productId) {
+  window.buyNowById = function (productId, quantity = 1) {
     const product = CrochetCatalog.find(p => p.id === productId);
     if (!product) return;
     const v = getSelectedVariant(product);
-    const summaryLabel = `1x ${product.title}${v ? ' (' + v.name + ')' : ''}`;
-    showCheckoutModal(product.price, summaryLabel);
+    const summaryLabel = `${quantity}x ${product.title}${v ? ' (' + v.name + ')' : ''}`;
+    showCheckoutModal(product.price * quantity, summaryLabel);
   };
 
   function showStoreToast(msg) {
@@ -1070,12 +1088,20 @@
 
   window.filterCatalogByCategory = function (category) {
     StoreState.activeCategory = category;
+    const subset = document.getElementById('subset');
+    if (subset) {
+      subset.hidden = !groups[category];
+      subset.textContent = category;
+      subset.dataset.category = category;
+    }
+    StoreState.activeQuery = '';
+    if (inlineSearchInput) inlineSearchInput.value = '';
     filterBtns.forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-category') === category);
     });
     renderCatalogGrid();
     const section = document.getElementById('featured-products');
-    if (section) section.scrollIntoView({ behavior: 'smooth' });
+    if (section) section.scrollIntoView({ behavior: 'instant' });
   };
 
   // Cart Functions
@@ -1171,6 +1197,7 @@
   }
 
   window.addToCart = function (product) {
+    window.flyToBag?.(product.image);
     const qtyToAdd = product.quantity || 1;
     const existing = StoreState.cart.find(i => i.id === product.id);
     if (existing) {
@@ -1190,11 +1217,12 @@
     showStoreToast(`Added "${product.title}" to cart`);
   };
 
-  window.addToCartById = function (productId) {
+  window.addToCartById = function (productId, quantity = 1) {
     const p = CrochetCatalog.find(item => item.id === productId);
     if (!p) return;
     const v = getSelectedVariant(p);
     window.addToCart({
+      quantity,
       id: v ? `${p.id}--${v.name}` : p.id,
       title: v ? `${p.title} (${v.name})` : p.title,
       price: p.price,
